@@ -72,6 +72,7 @@
         '<div class="ftr-grid">' +
         '<div class="ftr-brand"><a class="ftr-mark" href="/" aria-label="gDev, ' + t("на главную") + '">' + LOGO + "</a><p>" + t("Делаю современные сайты для бизнеса в Казахстане и России: от первой идеи до результата, который приводит клиентов и заявки.") + "</p></div>" +
         '<nav class="ftr-col" aria-label="' + t("Разделы") + '"><h4>' + t("Разделы") + "</h4>" + flinks + "</nav>" +
+        '<nav class="ftr-col" aria-label="' + t("Документы") + '"><h4>' + t("Документы") + '</h4><a href="/terms">' + t("Условия работы") + '</a><a href="/privacy">' + t("Политика конфиденциальности") + "</a></nav>" +
         '<div class="ftr-col"><h4>' + t("Связаться") + "</h4>" + cons + "</div></div>" +
         '<div class="ftr-bot"><span>© <span id="y"></span> ' + t("Разработано") + ' gDev</span>' +
         '<a href="/privacy">' + t("Политика конфиденциальности") + "</a></div>" +

@@ -792,7 +792,7 @@ a.work { color: inherit; }
 .ftr { padding: clamp(64px, 9vw, 120px) 0 0; }
 .ftr-top { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; padding-bottom: clamp(44px, 6vw, 80px); border-bottom: 1px solid var(--line); }
 .ftr-top h2 { font: 300 clamp(30px, 5vw, 68px)/1.05 var(--body); letter-spacing: -.035em; max-width: 14ch; }
-.ftr-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding: clamp(36px, 5vw, 60px) 0; }
+.ftr-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding: clamp(36px, 5vw, 60px) 0; }
 .ftr-mark { font: 800 20px/1 var(--display); letter-spacing: -.04em; color: var(--text); }
 .ftr-mark i { font-style: normal; color: var(--accent); }
 .ftr-brand p { margin-top: 18px; color: var(--muted); max-width: 40ch; font-size: 15px; line-height: 1.7; }
@@ -1042,3 +1042,4 @@ h1, h2, h3 { text-wrap: balance; }
 .csec .case-desc { color: var(--text); font-size: 17px; max-width: 70ch; margin: 0; }
 .csec .sheet-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .rev-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 560px)); }
+
