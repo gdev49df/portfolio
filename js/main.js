@@ -74,6 +74,7 @@
         '<nav class="ftr-col" aria-label="' + t("Разделы") + '"><h4>' + t("Разделы") + "</h4>" + flinks + "</nav>" +
         '<nav class="ftr-col" aria-label="' + t("Документы") + '"><h4>' + t("Документы") + '</h4><a href="/terms">' + t("Условия работы") + '</a><a href="/privacy">' + t("Политика конфиденциальности") + "</a></nav>" +
         '<div class="ftr-col"><h4>' + t("Связаться") + "</h4>" + cons + "</div></div>" +
+        '<p class="ftr-hint">' + t("Нашли ошибку на сайте? Выделите текст с ошибкой, нажмите Ctrl+Enter и напишите нам") + ' <button type="button" class="ftr-report">' + t("Сообщить об ошибке") + "</button></p>" +
         '<div class="ftr-bot"><span>© <span id="y"></span> ' + t("Разработано") + ' gDev</span>' +
         '<a href="/privacy">' + t("Политика конфиденциальности") + "</a></div>" +
         "</div></footer>";
@@ -408,9 +409,72 @@
     });
   }
 
+  /* ---------- сообщение об ошибке на странице: Ctrl+Enter ---------- */
+  function initReport() {
+    var dlg = null, lastFocus = null;
+    function close() {
+      if (!dlg) return;
+      document.removeEventListener("keydown", onEsc, true);
+      dlg.classList.remove("on");
+      document.documentElement.classList.remove("rep-lock");
+      var d = dlg; dlg = null;
+      setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 300);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function onEsc(e) { if (e.key === "Escape") { e.preventDefault(); close(); } }
+    function open() {
+      if (dlg) return;
+      var sel = "";
+      try { sel = String(window.getSelection() || "").replace(/\s+/g, " ").trim().slice(0, 500); } catch (e) {}
+      lastFocus = document.activeElement;
+      dlg = document.createElement("div");
+      dlg.className = "rep";
+      dlg.setAttribute("role", "dialog");
+      dlg.setAttribute("aria-modal", "true");
+      dlg.setAttribute("aria-labelledby", "rep-title");
+      dlg.innerHTML =
+        '<div class="rep-box">' +
+        '<div class="rep-head"><h2 id="rep-title">' + t("Сообщить об ошибке на странице") + '</h2>' +
+        '<button type="button" class="rep-x" aria-label="' + t("Закрыть") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+        '<form class="rep-form" novalidate><div class="field"><label for="rep-text">' + t("Текст сообщения") + '*</label>' +
+        '<textarea id="rep-text" rows="6" maxlength="1500"></textarea><p class="rep-err" hidden>' + t("Опишите, в чём ошибка") + '</p></div>' +
+        '<button type="submit" class="btn sm">' + t("Отправить") + '</button>' +
+        '<p class="rep-note">' + t("Сообщение откроется в Telegram, отправьте его там.") + "</p></form></div>";
+      document.body.appendChild(dlg);
+      document.documentElement.classList.add("rep-lock");
+      var ta = dlg.querySelector("textarea");
+      ta.value = sel ? sel + "\n---\n" : "";
+      requestAnimationFrame(function () { dlg.classList.add("on"); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); });
+      document.addEventListener("keydown", onEsc, true);
+      dlg.addEventListener("mousedown", function (e) { if (e.target === dlg) close(); });
+      dlg.querySelector(".rep-x").addEventListener("click", close);
+      ta.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); dlg.querySelector("form").requestSubmit ? dlg.querySelector("form").requestSubmit() : send(); } });
+      dlg.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); send(); });
+      function send() {
+        var v = ta.value.trim();
+        var empty = !v || v.replace(/-{3}/g, "").trim() === "";
+        dlg.querySelector(".rep-err").hidden = !empty;
+        if (empty) { ta.focus(); return; }
+        var msg = "Ошибка на сайте gDev\n" + location.href.split("#")[0] + "\n\n" + v;
+        if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(function () {});
+        window.open(TG + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        close();
+      }
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.repeat || dlg || e.key !== "Enter" || !(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault(); open();
+    });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".ftr-report");
+      if (b) { e.preventDefault(); open(); }
+    });
+  }
+
   /* ---------- запуск ---------- */
   buildLayout();
   initMenu();
+  initReport();
   initTransitions();
   renderServices();
   renderWorks();

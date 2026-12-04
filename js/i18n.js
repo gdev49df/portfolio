@@ -826,10 +826,35 @@
 
     "Документы": ["Құжаттар", "Documents"],
 
+    "Нашли ошибку на сайте? Выделите текст с ошибкой, нажмите Ctrl+Enter и напишите нам": [
+      "Сайттан қате таптыңыз ба? Қате мәтінді белгілеп, Ctrl+Enter басыңыз да, бізге жазыңыз",
+      "Found a mistake on the site? Select the text with the error, press Ctrl+Enter and write to us"
+    ],
+    "Сообщить об ошибке": [
+      "Қате туралы хабарлау",
+      "Report a mistake"
+    ],
+    "Сообщить об ошибке на странице": [
+      "Беттегі қате туралы хабарлау",
+      "Report a mistake on this page"
+    ],
+    "Текст сообщения": [
+      "Хабарлама мәтіні",
+      "Message text"
+    ],
+    "Опишите, в чём ошибка": [
+      "Қатенің неде екенін жазыңыз",
+      "Describe the mistake"
+    ],
+    "Сообщение откроется в Telegram, отправьте его там.": [
+      "Хабарлама Telegram-да ашылады, сол жерде жіберіңіз.",
+      "The message opens in Telegram; send it there."
+    ],
+
     /* ---------- политика конфиденциальности ---------- */
-    "Эта страница объясняет, какие данные использует сайт gDev и как они хранятся. Обновлено 26 ноября 2026.": [
-      "Бұл бет gDev сайты қандай деректерді пайдаланатынын және олардың қалай сақталатынын түсіндіреді. 2026 жылғы 26 қарашада жаңартылды.",
-      "This page explains what data the gDev website uses and how it is stored. Updated November 26, 2026."
+    "Эта страница объясняет, какие данные использует сайт gDev и как они хранятся. Обновлено 4 декабря 2026.": [
+      "Бұл бет gDev сайты қандай деректерді пайдаланатынын және олардың қалай сақталатынын түсіндіреді. 2026 жылғы 4 желтоқсанда жаңартылды.",
+      "This page explains what data the gDev website uses and how it is stored. Updated December 4, 2026."
     ],
     "Кто отвечает за сайт": ["Сайт үшін кім жауап береді", "Who runs the site"],
     "Сайт ведёт gDev (Астана, Казахстан). По вопросам о данных пишите в Telegram @ddwwks или в WhatsApp +7 775 121 32 71.": [
@@ -842,9 +867,9 @@
       "The site has no accounts, no forms that send data to a server, no advertising trackers and no analytics. The site does not store your data on its own servers."
     ],
     "Квиз и заявка": ["Квиз және өтінім", "Quiz and request"],
-    "В квизе вы вводите имя, контакт и описание проекта, а в блоке расчёта стоимости выбираете тип сайта и можете описать задачу. Сайт никуда не отправляет эти данные сам. Когда вы нажимаете «Отправить» в квизе или «Обсудить в Telegram» в расчёте, сайт собирает текст сообщения и открывает Telegram с этим текстом (в квизе текст также копируется в буфер обмена). Сообщение попадает ко мне, только если вы сами отправите его в Telegram или WhatsApp.": [
-      "Квизде сіз атыңызды, байланысты және жоба сипаттамасын енгізесіз, ал құнын есептеу блогында сайт түрін таңдап, міндетті сипаттай аласыз. Сайт бұл деректерді өздігінен ешқайда жібермейді. Квизде «Жіберу» немесе есептеуде «Telegram-да талқылау» түймесін басқанда, сайт хабарлама мәтінін жинап, Telegram-ды осы мәтінмен ашады (квизде мәтін алмасу буферіне де көшіріледі). Хабарлама маған тек сіз оны Telegram немесе WhatsApp-қа өзіңіз жіберсеңіз ғана түседі.",
-      "In the quiz you enter your name, contact and a project description, and in the cost estimate block you choose a site type and can describe the task. The site does not send this data anywhere by itself. When you press “Send” in the quiz or “Discuss in Telegram” in the estimate, the site assembles the message text and opens Telegram with it (in the quiz the text is also copied to the clipboard). The message reaches me only if you send it yourself in Telegram or WhatsApp."
+    "В квизе вы вводите имя, контакт и описание проекта, а в блоке расчёта стоимости выбираете тип сайта и можете описать задачу. Сайт никуда не отправляет эти данные сам. Когда вы нажимаете «Отправить» в квизе или «Обсудить в Telegram» в расчёте, сайт собирает текст сообщения и открывает Telegram с этим текстом (в квизе текст также копируется в буфер обмена). Сообщение попадает ко мне, только если вы сами отправите его в Telegram или WhatsApp. То же самое происходит в окне «Сообщить об ошибке», которое открывается по Ctrl+Enter или по ссылке в подвале: текст сообщения и адрес страницы попадают в Telegram, только если вы сами отправите их.": [
+      "Квизде сіз атыңызды, байланысты және жоба сипаттамасын енгізесіз, ал құнын есептеу блогында сайт түрін таңдап, міндетті сипаттай аласыз. Сайт бұл деректерді өздігінен ешқайда жібермейді. Квизде «Жіберу» немесе есептеуде «Telegram-да талқылау» түймесін басқанда, сайт хабарлама мәтінін жинап, Telegram-ды осы мәтінмен ашады (квизде мәтін алмасу буферіне де көшіріледі). Хабарлама маған тек сіз оны Telegram немесе WhatsApp-қа өзіңіз жіберсеңіз ғана түседі. Дәл осылай «Қате туралы хабарлау» терезесі жұмыс істейді, ол Ctrl+Enter арқылы немесе төмендегі сілтеме арқылы ашылады: хабарлама мәтіні мен бет мекенжайы Telegram-ға тек сіз өзіңіз жіберсеңіз ғана түседі.",
+      "In the quiz you enter your name, contact and a project description, and in the cost estimate block you choose a site type and can describe the task. The site does not send this data anywhere by itself. When you press “Send” in the quiz or “Discuss in Telegram” in the estimate, the site assembles the message text and opens Telegram with it (in the quiz the text is also copied to the clipboard). The message reaches me only if you send it yourself in Telegram or WhatsApp. The “Report a mistake” window works the same way; it opens with Ctrl+Enter or from the link in the footer: the message text and the page address reach Telegram only if you send them yourself."
     ],
     "Что сохраняется в браузере": ["Браузерде не сақталады", "What is saved in your browser"],
     "Для работы сайта используется память браузера: выбранный язык интерфейса и отметка о том, что вы уже видели заставку при первом заходе. Это не персональные данные, их можно удалить в настройках браузера.": [
