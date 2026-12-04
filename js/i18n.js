@@ -555,6 +555,7 @@
     "Напишите в Telegram или WhatsApp либо пройдите квиз: я получу готовое описание задачи и вернусь с ценой и сроком.": ["Telegram немесе WhatsApp-қа жазыңыз немесе квизден өтіңіз: мен міндеттің дайын сипаттамасын аламын және баға мен мерзіммен қайтып келемін.", "Write on Telegram or WhatsApp, or take the quiz: I will get a ready description of your task and come back with a price and timeline."],
     "Нужен сайт для бизнеса?": ["Бизнеске сайт керек пе?", "Need a website for your business?"],
     "Отзывы клиентов": ["Клиенттер пікірлері", "Client reviews"],
+    "Отзыв клиента": ["Клиент пікірі", "Client review"],
     "Отзывы скоро появятся": ["Пікірлер жақында шығады", "Reviews are coming soon"],
     "Мы собираем отзывы клиентов о моих работах. Загляните сюда позже.": ["Менің жұмыстарым туралы клиенттер пікірлерін жинап жатырмыз. Кейінірек қайта кіріңіз.", "We are collecting client reviews of my work. Please check back later."],
     "К кейсу": ["Кейске", "To the case"],

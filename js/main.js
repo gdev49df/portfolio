@@ -225,7 +225,7 @@
       grid.style.setProperty("--cols", Math.min(rest.length, 4));
       grid.innerHTML = rest.map(function (x) {
         var card = '<button type="button" class="sc-card" data-id="' + x.id + '">' + cv(x) + '<span class="sc-name">' + t(x.title) + '</span><span class="sc-sub">' + t(x.type) + "</span></button>";
-        return x.reviews ? '<div class="sc-cell">' + card + '<a class="sc-rev sc-rev-s" href="' + x.reviews + '">' + t("Отзывы клиентов") + "</a></div>" : card;
+        return x.reviews ? '<div class="sc-cell">' + card + '<a class="sc-rev sc-rev-s" href="' + x.reviews + '">' + t("Отзыв клиента") + "</a></div>" : card;
       }).join("");
     }
     draw();
