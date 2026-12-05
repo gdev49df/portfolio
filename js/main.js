@@ -44,7 +44,7 @@
         return '<a href="' + n[1] + '" style="--i:' + i + '"' + (n[0] === page ? ' aria-current="page"' : "") + ">" + n[2] + "</a>";
       }).join("");
       var cur = (window.I18N && window.I18N.lang) || "ru";
-      var langs = [["ru", "RU"], ["kk", "KZ"], ["en", "EN"]].map(function (l) {
+      var langs = [["ru", "Русский"], ["kk", "Қазақша"], ["en", "English"]].map(function (l) {
         return '<button type="button" data-l="' + l[0] + '" aria-pressed="' + (l[0] === cur) + '" lang="' + l[0] + '">' + l[1] + "</button>";
       }).join("");
       hdr.innerHTML =
@@ -57,13 +57,14 @@
           var on = n[3].some(function (x) { return x[0] === page; });
           return '<div class="drop"><button type="button" class="drop-btn' + (on ? " on" : "") + '" aria-expanded="false">' + n[2] + '</button><div class="drop-list">' + n[3].map(a).join("") + "</div></div>";
         }).join("") + "</nav>" +
-        '<div class="lang" role="group" aria-label="' + t("Язык") + '">' + langs + "</div>" +
-        '<a class="btn hdr-cta" href="/quiz">' + t("Обсудить проект") + "</a>" +
+        '<div class="drop lang"><button type="button" class="drop-btn lang-btn" aria-expanded="false" aria-label="' + t("Язык") + '">' +
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.500 18.500 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.500 5.500 12 3Z"/></svg>' +
+        '</button><div class="drop-list">' + langs + "</div></div>" +
         '<button class="menu-btn" type="button" aria-label="' + t("Открыть меню") + '" aria-expanded="false"><span class="lbl">' + t("Меню") + '</span><span class="lines"><i></i><i></i></span></button>' +
         "</header>" +
         '<nav class="mnav" aria-label="' + t("Основное меню") + '" aria-hidden="true">' + mlinks +
         '<div class="soc">' + soc("tg", items.length) + soc("wa", items.length + 1) + soc("ig", items.length + 2) + soc("mail", items.length + 3) + "</div></nav>";
-      hdr.querySelectorAll(".lang button").forEach(function (b) {
+      hdr.querySelectorAll(".lang button[data-l]").forEach(function (b) {
         b.addEventListener("click", function () {
           if (b.getAttribute("data-l") !== cur) window.setLang(b.getAttribute("data-l"));
         });
@@ -130,16 +131,17 @@
 
   /* ---------- выпадающий список в шапке ---------- */
   function initDrop() {
-    var d = document.querySelector(".drop");
-    if (!d) return;
-    var b = d.querySelector(".drop-btn");
-    function set(open) { d.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); }
-    b.addEventListener("click", function () { set(!d.classList.contains("open")); });
-    document.addEventListener("click", function (e) { if (!d.contains(e.target)) set(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
-    d.addEventListener("focusout", function (e) { if (!d.contains(e.relatedTarget)) set(false); });
-    d.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") set(true); });
-    d.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") set(false); });
+    document.querySelectorAll(".drop").forEach(function (d) {
+      var b = d.querySelector(".drop-btn"), hover = false;
+      function set(open) { d.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); }
+      // после наведения мышью первый клик не должен сразу закрывать список
+      b.addEventListener("click", function () { set(hover || !d.classList.contains("open")); hover = false; });
+      document.addEventListener("click", function (e) { if (!d.contains(e.target)) set(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+      d.addEventListener("focusout", function (e) { if (e.relatedTarget && !d.contains(e.relatedTarget)) set(false); });
+      d.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hover = !d.classList.contains("open"); set(true); } });
+      d.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") set(false); });
+    });
   }
 
   /* ---------- новости и мероприятия ---------- */
@@ -253,44 +255,46 @@
       "</div>";
   };
 
-  /* главная: лента проектов */
-  function renderFeed() {
-    var host = document.getElementById("feed");
-    if (!host || !window.PROJECTS) return;
-    var list = window.PROJECTS;
-    var tiles = document.getElementById("tiles");
-    if (tiles) {
-      tiles.innerHTML = ["tasqly", "dinastiyastomclinic"].map(function (id) {
-        var p = list.filter(function (x) { return x.id === id; })[0];
-        return p ? '<a class="tile" href="/work/' + p.id + '"><img src="/' + (p.hero || p.img) + '" alt=""><span><b>' + t(p.title) + "</b><small>" + t(p.type) + "</small></span></a>" : "";
+  /* главная: одна большая работа, остальные маленькие; клик по маленькой открывает её в большой карточке */
+  function renderShowcase(host) {
+    var all = window.PROJECTS, cur = (all.filter(function (x) { return x.id === "tasqly"; })[0] || all[0]).id, busy = false;
+    host.innerHTML = '<div class="sc-main" id="sc-main" data-reveal></div><div class="sc-grid" id="sc-grid" data-reveal style="--d:.1s"></div>';
+    var main = document.getElementById("sc-main"), grid = document.getElementById("sc-grid");
+    function cv(p) { return '<div class="cover" style="--c1:' + p.c1 + ";--c2:" + p.c2 + '">' + (p.hero || p.img ? '<img src="/' + (p.hero || p.img) + '" alt="' + t(p.title) + '" loading="lazy">' : '<span class="glyph" aria-hidden="true">' + p.glyph + "</span>") + "</div>"; }
+    function draw() {
+      var p = all.filter(function (x) { return x.id === cur; })[0];
+      main.innerHTML = '<a class="sc-pic" href="/work/' + p.id + '" aria-label="' + t(p.title) + '">' + cv(p) + "</a>" +
+        '<div class="sc-info"><p class="sc-type">' + t(p.type) + "</p><h3>" + t(p.title) + "</h3><p class=\"sc-text\">" + t(p.short) + '</p><a class="btn" href="/work/' + p.id + '">' + t("Открыть проект") + " " + ARROW + "</a>" + (p.reviews ? '<a class="sc-rev" href="' + p.reviews + '">' + t("Отзывы клиентов") + "</a>" : "") + "</div>";
+      var rest = all.filter(function (x) { return x.id !== cur; });
+      grid.style.setProperty("--cols", Math.min(rest.length, 4));
+      grid.innerHTML = rest.map(function (x) {
+        var card = '<button type="button" class="sc-card" data-id="' + x.id + '">' + cv(x) + '<span class="sc-name">' + t(x.title) + '</span><span class="sc-sub">' + t(x.type) + "</span></button>";
+        return x.reviews ? '<div class="sc-cell">' + card + '<a class="sc-rev sc-rev-s" href="' + x.reviews + '">' + t("Отзыв клиента") + "</a></div>" : card;
       }).join("");
     }
-    host.innerHTML = list.map(function (p) {
-      var url = p.links[0] ? p.links[0].url : "";
-      return '<article class="box post" data-reveal>' +
-        '<div class="post-top"><span class="ava" style="--c1:' + p.c1 + ";--c2:" + p.c2 + '" aria-hidden="true">' + p.glyph + "</span><div><b>" + t(p.title) + "</b><small>" + t(p.type) + "</small></div></div>" +
-        '<h3><a href="/work/' + p.id + '">' + t(p.short) + "</a></h3>" +
-        '<div class="tags-row">' + p.stack.map(function (s) { return "<em>" + s + "</em>"; }).join("") + "</div>" +
-        (p.img ? '<a class="post-pic" href="/work/' + p.id + '" tabindex="-1" aria-hidden="true"><img src="/' + p.img + '" alt="" loading="lazy"></a>' : "") +
-        '<div class="post-act"><a class="btn sm" href="/work/' + p.id + '">' + t("Открыть кейс") + "</a>" +
-        (url ? '<a class="btn sm ghost" href="' + url + '" target="_blank" rel="noopener">' + t(p.links[0].label) + "</a>" : "") +
-        (p.reviews ? '<a class="post-rev" href="' + p.reviews + '">' + t("Отзыв клиента") + "</a>" : "") + "</div></article>";
-    }).join("");
-  }
-
-  /* главная: услуги в правой колонке */
-  function renderSideServices() {
-    var host = document.getElementById("side-services");
-    if (!host || !window.SERVICES) return;
-    host.innerHTML = window.SERVICES.map(function (s) {
-      return '<li><a href="/quiz"><b>' + t(s.title) + "</b><span>" + window.I18N.priceFrom(s.price) + (s.days ? " · " + window.I18N.daysFrom(s.days) : "") + "</span></a></li>";
-    }).join("");
+    draw();
+    grid.addEventListener("click", function (e) {
+      var b = e.target.closest(".sc-card");
+      if (!b) return;
+      if (busy) return;
+      busy = true;
+      main.classList.add("swap"); grid.classList.add("swap");
+      if (window.innerWidth < 900) main.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () {
+        cur = b.getAttribute("data-id");
+        draw();
+        void main.offsetWidth;
+        main.classList.remove("swap"); grid.classList.remove("swap");
+        setTimeout(function () { busy = false; }, 450);
+      }, 300);
+    });
   }
 
   function renderWorks() {
     var host = document.getElementById("works");
     if (!host || !window.PROJECTS) return;
-    var list = window.PROJECTS;
+    if (host.hasAttribute("data-showcase")) { renderShowcase(host); return; }
+    var list = window.PROJECTS.filter(function (p) { return host.hasAttribute("data-featured") ? p.featured : true; });
     host.innerHTML = list.map(function (p, i) {
       return '<a class="work" href="/work/' + p.id + '" data-cat="' + p.cat + '" data-real="' + (p.real ? 1 : 0) + '" data-reveal style="--d:' + ((i % 2) * 0.12) + 's">' +
         coverHTML(p) +
@@ -506,8 +510,6 @@
   initReport();
   initTransitions();
   renderServices();
-  renderFeed();
-  renderSideServices();
   renderWorks();
   renderCase();
   renderReviews();
@@ -554,6 +556,59 @@
     }, { passive: true });
   })();
 
+  /* карточки проектов: наклоняются за курсором, на телефоне вращаются от свайпа вбок */
+  (function () {
+    var SEL = ".sc-pic", cur = null, st = null, moved = 0, raf = 0;
+    function cover(el) { return el.querySelector(".cover"); }
+    function apply(c, rx, ry, gx, gy, k) {
+      c.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) scale(" + (1 + k * 0.01).toFixed(3) + ")";
+      c.style.setProperty("--gx", gx + "%"); c.style.setProperty("--gy", gy + "%");
+    }
+    function reset(c) {
+      if (!c) return;
+      c.classList.remove("tilting"); c.classList.add("tilt-back");
+      c.style.transform = ""; c.style.removeProperty("--gx"); c.style.removeProperty("--gy");
+    }
+    function move(c, e, el, drag) {
+      var r = c.getBoundingClientRect();
+      var px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      var max = 5;
+      if (drag) max *= 1.6;
+      c.classList.remove("tilt-back"); c.classList.add("tilting");
+      apply(c, (0.5 - py) * max, (px - 0.5) * max * 1.6, Math.round(px * 100), Math.round(py * 100), 1);
+    }
+    document.addEventListener("pointermove", function (e) {
+      if (st && st.id === e.pointerId) {
+        moved = Math.max(moved, Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y));
+        if (e.pointerType === "touch") { if (Math.abs(e.clientX - st.x) < 4) return; }
+        move(st.c, e, st.el, true); return;
+      }
+      if (e.pointerType !== "mouse") return;
+      var el = e.target.closest && e.target.closest(SEL);
+      if (!el) { if (cur) { reset(cover(cur)); cur = null; } return; }
+      if (cur && cur !== el) reset(cover(cur));
+      cur = el; var c = cover(el); if (c) move(c, e, el, false);
+    }, { passive: true });
+    document.addEventListener("pointerdown", function (e) {
+      var el = e.target.closest && e.target.closest(SEL);
+      if (!el || (e.pointerType === "mouse" && e.button !== 0)) return;
+      var c = cover(el); if (!c) return;
+      st = { id: e.pointerId, x: e.clientX, y: e.clientY, el: el, c: c }; moved = 0;
+    }, { passive: true });
+    function up(e) {
+      if (!st || st.id !== e.pointerId) return;
+      var c = st.c; st = null;
+      if (e.pointerType === "mouse" && cur) { return; }
+      reset(c);
+    }
+    document.addEventListener("pointerup", up, { passive: true });
+    document.addEventListener("pointercancel", up, { passive: true });
+    document.addEventListener("click", function (e) {
+      if (moved > 8 && e.target.closest && e.target.closest(SEL)) { e.preventDefault(); e.stopPropagation(); }
+      moved = 0;
+    }, true);
+    document.addEventListener("dragstart", function (e) { if (e.target.closest && e.target.closest(SEL)) e.preventDefault(); });
+  })();
 })();
 
 // этапы: раскрывается одна карточка, по наведению или нажатию

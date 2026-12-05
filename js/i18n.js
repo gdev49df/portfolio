@@ -4,6 +4,7 @@
   "use strict";
 
   var T = {
+    "gDev AI печатает": ["gDev AI жазып жатыр", "gDev AI is typing"],
     "Комьюнити": ["Қауымдастық", "Community"],
     "Новости gDev": ["gDev жаңалықтары", "gDev news"],
     "Мероприятия": ["Іс-шаралар", "Events"],
@@ -19,7 +20,7 @@
     "Пока нет запланированных мероприятий": ["Әзірге жоспарланған іс-шара жоқ", "No events planned yet"],
     "Когда появится дата, она будет здесь. Хотите предложить тему — напишите.": ["Күні белгілі болғанда осында шығады. Тақырып ұсынғыңыз келсе, жазыңыз.", "Dates will appear here. If you want to suggest a topic, send a message."],
     "Сайт gDev в новом формате": ["gDev сайты жаңа форматта", "The gDev site has a new format"],
-    "Светлая тема, лента проектов на главной и новые страницы кейсов.": ["Ашық тақырып, басты бетте жобалар таспасы және кейстердің жаңа беттері.", "Light theme, a project feed on the home page and new case pages."],
+    "Новые страницы кейсов, комьюнити и чат gDev AI.": ["Кейстердің жаңа беттері, қауымдастық және gDev AI чаты.", "New case pages, community and the gDev AI chat."],
     "Условия работы на сайте": ["Жұмыс шарттары сайтта", "Terms of work are on the site"],
     "Добавили страницу с общими правилами работы над проектом.": ["Жобамен жұмыс істеудің жалпы ережелері бар бет қосылды.", "Added a page with the general rules of working on a project."],
     "tapty. в портфолио": ["tapty. портфолиода", "tapty. added to the portfolio"],

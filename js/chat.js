@@ -35,36 +35,63 @@
     return { text: t("На это у меня нет готового ответа. Напишите Ғалыму в Telegram, он ответит."), link: ["https://t.me/ddwwks", "Написать в Telegram"] };
   }
 
-  function add(text, who, link) {
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function down() { log.scrollTop = log.scrollHeight; }
+
+  function addLink(m, link) {
+    var a = document.createElement("a");
+    a.href = link[0]; a.textContent = t(link[1]) + " →";
+    if (/^https:/.test(link[0])) { a.target = "_blank"; a.rel = "noopener"; }
+    m.appendChild(a);
+  }
+
+  // ответ печатается по словам, целиком не дольше пары секунд
+  function type(m, text, done) {
+    var parts = text.split(/(\s+)/), i = 0, step = Math.max(1, Math.ceil(parts.length / 70));
+    var body = document.createTextNode("");
+    m.appendChild(body);
+    m.classList.add("typing");
+    (function next() {
+      var stick = log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+      body.data += parts.slice(i, i += step).join("");
+      if (stick) down();
+      if (i < parts.length) { setTimeout(next, 28); return; }
+      m.classList.remove("typing");
+      done();
+      if (stick) down();
+    })();
+  }
+
+  function add(text, who, link, done) {
     var m = document.createElement("div");
     m.className = "msg " + (who || "");
-    m.textContent = text;
-    if (link) {
-      var a = document.createElement("a");
-      a.href = link[0]; a.textContent = t(link[1]) + " →";
-      if (/^https:/.test(link[0])) { a.target = "_blank"; a.rel = "noopener"; }
-      m.appendChild(a);
-    }
     log.appendChild(m);
-    log.scrollTop = who === "me" ? log.scrollHeight : Math.max(0, m.offsetTop - log.offsetTop - 12);
+    function end() { if (link) addLink(m, link); if (done) done(); }
+    if (who === "wait") {
+      m.setAttribute("aria-label", t("gDev AI печатает"));
+      m.innerHTML = "<i></i><i></i><i></i>";
+    } else if (who === "me" || calm) { m.textContent = text; end(); }
+    else type(m, text, end);
+    down();
     return m;
   }
 
   function reply(res, wait) {
     wait.remove();
-    add(res.text, "", res.link);
+    add(res.text, "", res.link, function () { busy = false; form.classList.remove("busy"); });
     history.push({ role: "assistant", content: res.text });
-    busy = false;
   }
 
   function send(q) {
     q = q.trim();
     if (!q || busy) return;
     busy = true;
+    form.classList.add("busy");
     add(q, "me");
     history.push({ role: "user", content: q });
-    var wait = add("…", "wait");
-    if (!AI_URL) { setTimeout(function () { reply(local(q), wait); }, 350); return; }
+    var wait = add("", "wait");
+    if (!AI_URL) { setTimeout(function () { reply(local(q), wait); }, calm ? 200 : 800); return; }
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 25000);
     fetch(AI_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lang: I.lang, messages: history.slice(-8) }), signal: stop.signal })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -78,6 +105,7 @@
   ["Сколько стоит сайт?", "Какие у вас проекты?", "Что такое PWA?", "Как связаться?"].forEach(function (h) {
     var b = document.createElement("button");
     b.type = "button"; b.textContent = t(h);
+    b.style.setProperty("--i", hints.children.length);
     b.addEventListener("click", function () { send(b.textContent); });
     hints.appendChild(b);
   });
