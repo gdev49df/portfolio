@@ -49,8 +49,9 @@
         '<div class="aurora" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>' +
         '<header class="hdr">' +
         '<a class="logo" href="/" aria-label="gDev, ' + t("на главную") + '">' + LOGO + "</a>" +
+        '<nav class="hnav" aria-label="' + t("Разделы") + '">' + NAV.map(function (n) { return '<a href="' + n[1] + '"' + (n[0] === page ? ' aria-current="page"' : "") + ">" + n[2] + "</a>"; }).join("") + "</nav>" +
         '<div class="lang" role="group" aria-label="' + t("Язык") + '">' + langs + "</div>" +
-        '<a class="btn light hdr-cta" href="/quiz">' + t("Обсудить проект") + "</a>" +
+        '<a class="btn hdr-cta" href="/quiz">' + t("Обсудить проект") + "</a>" +
         '<button class="menu-btn" type="button" aria-label="' + t("Открыть меню") + '" aria-expanded="false"><span class="lbl">' + t("Меню") + '</span><span class="lines"><i></i><i></i></span></button>' +
         "</header>" +
         '<nav class="mnav" aria-label="' + t("Основное меню") + '" aria-hidden="true">' + mlinks +
@@ -211,46 +212,44 @@
       "</div>";
   };
 
-  /* главная: одна большая работа, остальные маленькие; клик по маленькой открывает её в большой карточке */
-  function renderShowcase(host) {
-    var all = window.PROJECTS, cur = (all.filter(function (x) { return x.id === "tasqly"; })[0] || all[0]).id, busy = false;
-    host.innerHTML = '<div class="sc-main" id="sc-main" data-reveal></div><div class="sc-grid" id="sc-grid" data-reveal style="--d:.1s"></div>';
-    var main = document.getElementById("sc-main"), grid = document.getElementById("sc-grid");
-    function cv(p) { return '<div class="cover" style="--c1:' + p.c1 + ";--c2:" + p.c2 + '">' + (p.hero || p.img ? '<img src="/' + (p.hero || p.img) + '" alt="' + t(p.title) + '" loading="lazy">' : '<span class="glyph" aria-hidden="true">' + p.glyph + "</span>") + "</div>"; }
-    function draw() {
-      var p = all.filter(function (x) { return x.id === cur; })[0];
-      main.innerHTML = '<a class="sc-pic" href="/work/' + p.id + '" aria-label="' + t(p.title) + '">' + cv(p) + "</a>" +
-        '<div class="sc-info"><p class="sc-type">' + t(p.type) + "</p><h3>" + t(p.title) + "</h3><p class=\"sc-text\">" + t(p.short) + '</p><a class="btn" href="/work/' + p.id + '">' + t("Открыть проект") + " " + ARROW + "</a>" + (p.reviews ? '<a class="sc-rev" href="' + p.reviews + '">' + t("Отзывы клиентов") + "</a>" : "") + "</div>";
-      var rest = all.filter(function (x) { return x.id !== cur; });
-      grid.style.setProperty("--cols", Math.min(rest.length, 4));
-      grid.innerHTML = rest.map(function (x) {
-        var card = '<button type="button" class="sc-card" data-id="' + x.id + '">' + cv(x) + '<span class="sc-name">' + t(x.title) + '</span><span class="sc-sub">' + t(x.type) + "</span></button>";
-        return x.reviews ? '<div class="sc-cell">' + card + '<a class="sc-rev sc-rev-s" href="' + x.reviews + '">' + t("Отзыв клиента") + "</a></div>" : card;
+  /* главная: лента проектов */
+  function renderFeed() {
+    var host = document.getElementById("feed");
+    if (!host || !window.PROJECTS) return;
+    var list = window.PROJECTS;
+    var tiles = document.getElementById("tiles");
+    if (tiles) {
+      tiles.innerHTML = ["tasqly", "dinastiyastomclinic"].map(function (id) {
+        var p = list.filter(function (x) { return x.id === id; })[0];
+        return p ? '<a class="tile" href="/work/' + p.id + '"><img src="/' + (p.hero || p.img) + '" alt=""><span><b>' + t(p.title) + "</b><small>" + t(p.type) + "</small></span></a>" : "";
       }).join("");
     }
-    draw();
-    grid.addEventListener("click", function (e) {
-      var b = e.target.closest(".sc-card");
-      if (!b) return;
-      if (busy) return;
-      busy = true;
-      main.classList.add("swap"); grid.classList.add("swap");
-      if (window.innerWidth < 900) main.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(function () {
-        cur = b.getAttribute("data-id");
-        draw();
-        void main.offsetWidth;
-        main.classList.remove("swap"); grid.classList.remove("swap");
-        setTimeout(function () { busy = false; }, 450);
-      }, 300);
-    });
+    host.innerHTML = list.map(function (p) {
+      var url = p.links[0] ? p.links[0].url : "";
+      return '<article class="box post" data-reveal>' +
+        '<div class="post-top"><span class="ava" style="--c1:' + p.c1 + ";--c2:" + p.c2 + '" aria-hidden="true">' + p.glyph + "</span><div><b>" + t(p.title) + "</b><small>" + t(p.type) + "</small></div></div>" +
+        '<h3><a href="/work/' + p.id + '">' + t(p.short) + "</a></h3>" +
+        '<div class="tags-row">' + p.stack.map(function (s) { return "<em>" + s + "</em>"; }).join("") + "</div>" +
+        (p.img ? '<a class="post-pic" href="/work/' + p.id + '" tabindex="-1" aria-hidden="true"><img src="/' + p.img + '" alt="" loading="lazy"></a>' : "") +
+        '<div class="post-act"><a class="btn sm" href="/work/' + p.id + '">' + t("Открыть кейс") + "</a>" +
+        (url ? '<a class="btn sm ghost" href="' + url + '" target="_blank" rel="noopener">' + t(p.links[0].label) + "</a>" : "") +
+        (p.reviews ? '<a class="post-rev" href="' + p.reviews + '">' + t("Отзыв клиента") + "</a>" : "") + "</div></article>";
+    }).join("");
+  }
+
+  /* главная: услуги в правой колонке */
+  function renderSideServices() {
+    var host = document.getElementById("side-services");
+    if (!host || !window.SERVICES) return;
+    host.innerHTML = window.SERVICES.map(function (s) {
+      return '<li><a href="/quiz"><b>' + t(s.title) + "</b><span>" + window.I18N.priceFrom(s.price) + (s.days ? " · " + window.I18N.daysFrom(s.days) : "") + "</span></a></li>";
+    }).join("");
   }
 
   function renderWorks() {
     var host = document.getElementById("works");
     if (!host || !window.PROJECTS) return;
-    if (host.hasAttribute("data-showcase")) { renderShowcase(host); return; }
-    var list = window.PROJECTS.filter(function (p) { return host.hasAttribute("data-featured") ? p.featured : true; });
+    var list = window.PROJECTS;
     host.innerHTML = list.map(function (p, i) {
       return '<a class="work" href="/work/' + p.id + '" data-cat="' + p.cat + '" data-real="' + (p.real ? 1 : 0) + '" data-reveal style="--d:' + ((i % 2) * 0.12) + 's">' +
         coverHTML(p) +
@@ -292,45 +291,32 @@
     var next = list[(i + 1) % list.length];
     document.title = t(p.title) + " — " + t("Кейс") + " — gDev";
 
-    var crumbs = document.getElementById("case-crumbs");
-    if (crumbs) crumbs.innerHTML = '<a href="/">' + t("Главная") + '</a><i>/</i><a href="/portfolio">' + t("Портфолио") + "</a><i>/</i><span>" + t(p.type) + "</span>";
-    var kick = document.getElementById("case-type");
-    var h1 = document.getElementById("case-title");
-    if (kick) kick.textContent = t(p.type);
-    if (h1) h1.textContent = t(p.title);
-    var act = document.getElementById("case-actions");
-    if (act) {
-      act.innerHTML = (p.links[0] ? '<a class="btn light" href="' + p.links[0].url + '" target="_blank" rel="noopener">' + t(p.links[0].label) + ARROW.replace("<svg", '<svg width="16" height="16"') + "</a>" : "") +
-        '<a class="btn ghost" href="/portfolio">' + t("Все работы") + "</a>";
-    }
+    var url = p.links[0] ? p.links[0].url : "";
+    var host0 = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    var out = ARROW.replace("<svg", '<svg width="16" height="16"');
+    function link(l, cls) { return '<a class="btn ' + cls + '" href="' + l.url + '" target="_blank" rel="noopener">' + t(l.label) + out + "</a>"; }
+    function fact(k, v) { return "<div><dt>" + t(k) + "</dt><dd>" + v + "</dd></div>"; }
 
-    var host0 = p.links[0] ? p.links[0].url.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
-    var facts = [
-      [t("Тип проекта"), t(p.type)],
-      [t("Направление"), t(CAT[p.cat] || p.cat)],
-      [t("Год"), "2026"],
-      [t("Разработано"), "gDev"],
-      [t("Технологии"), p.stack.join(", ")]
-    ];
-    if (host0) facts.push([t("Ссылка"), '<a href="' + p.links[0].url + '" target="_blank" rel="noopener">' + host0 + "</a>"]);
-    var more = p.links.slice(1).map(function (l) {
-      return '<a class="btn ghost" href="' + l.url + '" target="_blank" rel="noopener">' + t(l.label) + ARROW.replace("<svg", '<svg width="16" height="16"') + "</a>";
-    }).join("");
-
-    var chips = p.stack.map(function (s) { return "<em>" + s + "</em>"; }).join("");
-    var did = p.points.map(function (x) { return "<li>" + t(x) + "</li>"; }).join("");
-    var cyr = /[А-Яа-я]/.test(t(p.title));
-    if (h1 && !cyr) h1.classList.add("px");
     host.innerHTML =
-      '<div class="cmeta" data-reveal>' +
-      '<div><dl><dt>' + t("Тип проекта") + "</dt><dd>" + t(p.type) + "</dd><dt>" + t("Направление") + "</dt><dd>" + t(CAT[p.cat] || p.cat) + "</dd></dl></div>" +
-      '<div><dl><dt>' + t("Год") + "</dt><dd>2026</dd><dt>" + t("Разработано") + "</dt><dd>gDev</dd>" + (host0 ? "<dt>" + t("Ссылка") + '</dt><dd><a href="' + p.links[0].url + '" target="_blank" rel="noopener">' + host0 + "</a></dd>" : "") + "</dl></div>" +
-      '<div><dl><dt>' + t("Технологии") + '</dt><dd class="chips">' + chips + "</dd></dl></div></div>" +
-      '<div class="ctwo"><div class="case-pic" data-reveal style="--d:.12s">' + ((p.img || p.hero) ? '<img src="/' + (p.img || p.hero) + '" alt="' + t(p.title) + '">' : "") + "</div>" +
-      '<div class="csec" data-reveal><h2>' + t("Обзор") + '</h2><p class="case-desc">' + t(p.desc) + "</p></div>" +
-      '<div class="csec" data-reveal><h2>' + t("Что внутри") + '</h2><ul class="pts">' + did + "</ul></div>" +
-      '<div class="csec" data-reveal><h2>' + t("Ссылки") + '</h2><div class="sheet-links">' + (p.links[0] ? '<a class="btn light" href="' + p.links[0].url + '" target="_blank" rel="noopener">' + t(p.links[0].label) + "</a>" : "") + more + "</div></div></div>" +
-      '<div class="cnav" data-reveal><a class="cn-back" href="/portfolio">‹ ' + t("Все работы") + '</a><a class="cn-next" href="/work/' + next.id + '">' + t("Следующий проект") + ": " + t(next.title) + "</a></div>"
+      '<a class="back" href="/portfolio">← ' + t("Все работы") + "</a>" +
+      '<h1 class="vac-title">' + t(p.title) + "</h1>" +
+      '<div class="vac-chips">' + (url ? '<span class="live">' + t("Запущен") + "</span>" : "") + "<em>" + t(p.type) + "</em><em>" + t(CAT[p.cat] || p.cat) + "</em><em>2026</em></div>" +
+      '<div class="vac">' +
+      '<div class="box vac-main">' +
+      "<h2>" + t("Обзор") + '</h2><p class="case-desc">' + t(p.desc) + "</p>" +
+      "<h2>" + t("Что внутри") + '</h2><ul class="bul">' + p.points.map(function (x) { return "<li>" + t(x) + "</li>"; }).join("") + "</ul>" +
+      "<h2>" + t("Технологии") + '</h2><div class="tags-row">' + p.stack.map(function (s) { return "<em>" + s + "</em>"; }).join("") + "</div>" +
+      (p.img || p.hero ? "<h2>" + t("Как выглядит") + '</h2><div class="case-pic"><img src="/' + (p.img || p.hero) + '" alt="' + t(p.title) + '"></div>' : "") +
+      "</div>" +
+      '<aside class="vac-side">' +
+      '<div class="box comp"><div class="comp-top" style="--c1:' + p.c1 + ";--c2:" + p.c2 + '"></div><span class="comp-ava" aria-hidden="true">' + p.glyph + "</span><b>" + t(p.title) + "</b><small>" + t(p.type) + "</small></div>" +
+      '<dl class="box vfacts">' + fact("Тип проекта", t(p.type)) + fact("Направление", t(CAT[p.cat] || p.cat)) + fact("Год", "2026") + fact("Разработано", "gDev") +
+      (url ? fact("Ссылка", '<a href="' + url + '" target="_blank" rel="noopener">' + host0 + "</a>") : "") + "</dl>" +
+      p.links.map(function (l, n) { return link(l, n ? "ghost" : ""); }).join("") +
+      '<a class="btn ghost" href="/quiz">' + t("Обсудить проект") + "</a>" +
+      (p.reviews ? '<a class="btn ghost" href="' + p.reviews + '">' + t("Отзыв клиента") + "</a>" : "") +
+      "</aside></div>" +
+      '<div class="cnav"><a class="cn-back" href="/work/' + prev.id + '">‹ ' + t(prev.title) + '</a><a class="cn-next" href="/work/' + next.id + '">' + t("Следующий проект") + ": " + t(next.title) + "</a></div>";
     if (p.demo) initDemo(host.querySelector(".case-pic"), p);
   }
 
@@ -477,6 +463,8 @@
   initReport();
   initTransitions();
   renderServices();
+  renderFeed();
+  renderSideServices();
   renderWorks();
   renderCase();
   renderReviews();
@@ -523,59 +511,6 @@
     }, { passive: true });
   })();
 
-  /* карточки проектов: наклоняются за курсором, на телефоне вращаются от свайпа вбок */
-  (function () {
-    var SEL = ".sc-pic", cur = null, st = null, moved = 0, raf = 0;
-    function cover(el) { return el.querySelector(".cover"); }
-    function apply(c, rx, ry, gx, gy, k) {
-      c.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) scale(" + (1 + k * 0.01).toFixed(3) + ")";
-      c.style.setProperty("--gx", gx + "%"); c.style.setProperty("--gy", gy + "%");
-    }
-    function reset(c) {
-      if (!c) return;
-      c.classList.remove("tilting"); c.classList.add("tilt-back");
-      c.style.transform = ""; c.style.removeProperty("--gx"); c.style.removeProperty("--gy");
-    }
-    function move(c, e, el, drag) {
-      var r = c.getBoundingClientRect();
-      var px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-      var max = 5;
-      if (drag) max *= 1.6;
-      c.classList.remove("tilt-back"); c.classList.add("tilting");
-      apply(c, (0.5 - py) * max, (px - 0.5) * max * 1.6, Math.round(px * 100), Math.round(py * 100), 1);
-    }
-    document.addEventListener("pointermove", function (e) {
-      if (st && st.id === e.pointerId) {
-        moved = Math.max(moved, Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y));
-        if (e.pointerType === "touch") { if (Math.abs(e.clientX - st.x) < 4) return; }
-        move(st.c, e, st.el, true); return;
-      }
-      if (e.pointerType !== "mouse") return;
-      var el = e.target.closest && e.target.closest(SEL);
-      if (!el) { if (cur) { reset(cover(cur)); cur = null; } return; }
-      if (cur && cur !== el) reset(cover(cur));
-      cur = el; var c = cover(el); if (c) move(c, e, el, false);
-    }, { passive: true });
-    document.addEventListener("pointerdown", function (e) {
-      var el = e.target.closest && e.target.closest(SEL);
-      if (!el || (e.pointerType === "mouse" && e.button !== 0)) return;
-      var c = cover(el); if (!c) return;
-      st = { id: e.pointerId, x: e.clientX, y: e.clientY, el: el, c: c }; moved = 0;
-    }, { passive: true });
-    function up(e) {
-      if (!st || st.id !== e.pointerId) return;
-      var c = st.c; st = null;
-      if (e.pointerType === "mouse" && cur) { return; }
-      reset(c);
-    }
-    document.addEventListener("pointerup", up, { passive: true });
-    document.addEventListener("pointercancel", up, { passive: true });
-    document.addEventListener("click", function (e) {
-      if (moved > 8 && e.target.closest && e.target.closest(SEL)) { e.preventDefault(); e.stopPropagation(); }
-      moved = 0;
-    }, true);
-    document.addEventListener("dragstart", function (e) { if (e.target.closest && e.target.closest(SEL)) e.preventDefault(); });
-  })();
 })();
 
 // этапы: раскрывается одна карточка, по наведению или нажатию
