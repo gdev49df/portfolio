@@ -29,6 +29,8 @@
     ["home", "/", t("Главная")],
     ["services", "/services", t("Услуги")],
     ["portfolio", "/portfolio", t("Портфолио")],
+    ["community", "/community", t("Комьюнити"), [["community", "/community", t("Комьюнити")], ["news", "/news", t("Новости gDev")], ["events", "/events", t("Мероприятия")]]],
+    ["ai", "/ai", t("AI-агент")],
     ["about", "/about", t("Обо мне")],
     ["contacts", "/contacts", t("Контакты")]
   ];
@@ -37,7 +39,7 @@
   function buildLayout() {
     var hdr = document.getElementById("site-header");
     if (hdr) {
-      var items = NAV.filter(function (n) { return n[0] !== "contacts"; }).concat([["quiz", "/quiz", t("Обсудить проект")]]);
+      var items = NAV.filter(function (n) { return n[0] !== "contacts"; }).reduce(function (a, n) { return a.concat(n[3] || [n]); }, []).concat([["quiz", "/quiz", t("Обсудить проект")]]);
       var mlinks = items.map(function (n, i) {
         return '<a href="' + n[1] + '" style="--i:' + i + '"' + (n[0] === page ? ' aria-current="page"' : "") + ">" + n[2] + "</a>";
       }).join("");
@@ -49,7 +51,12 @@
         '<div class="aurora" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>' +
         '<header class="hdr">' +
         '<a class="logo" href="/" aria-label="gDev, ' + t("на главную") + '">' + LOGO + "</a>" +
-        '<nav class="hnav" aria-label="' + t("Разделы") + '">' + NAV.map(function (n) { return '<a href="' + n[1] + '"' + (n[0] === page ? ' aria-current="page"' : "") + ">" + n[2] + "</a>"; }).join("") + "</nav>" +
+        '<nav class="hnav" aria-label="' + t("Разделы") + '">' + NAV.map(function (n) {
+          function a(x) { return '<a href="' + x[1] + '"' + (x[0] === page ? ' aria-current="page"' : "") + ">" + x[2] + "</a>"; }
+          if (!n[3]) return a(n);
+          var on = n[3].some(function (x) { return x[0] === page; });
+          return '<div class="drop"><button type="button" class="drop-btn' + (on ? " on" : "") + '" aria-expanded="false">' + n[2] + '</button><div class="drop-list">' + n[3].map(a).join("") + "</div></div>";
+        }).join("") + "</nav>" +
         '<div class="lang" role="group" aria-label="' + t("Язык") + '">' + langs + "</div>" +
         '<a class="btn hdr-cta" href="/quiz">' + t("Обсудить проект") + "</a>" +
         '<button class="menu-btn" type="button" aria-label="' + t("Открыть меню") + '" aria-expanded="false"><span class="lbl">' + t("Меню") + '</span><span class="lines"><i></i><i></i></span></button>' +
@@ -119,6 +126,40 @@
     }
     tick();
     setInterval(tick, 15000);
+  }
+
+  /* ---------- выпадающий список в шапке ---------- */
+  function initDrop() {
+    var d = document.querySelector(".drop");
+    if (!d) return;
+    var b = d.querySelector(".drop-btn");
+    function set(open) { d.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); }
+    b.addEventListener("click", function () { set(!d.classList.contains("open")); });
+    document.addEventListener("click", function (e) { if (!d.contains(e.target)) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+    d.addEventListener("focusout", function (e) { if (!d.contains(e.relatedTarget)) set(false); });
+    d.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") set(true); });
+    d.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") set(false); });
+  }
+
+  /* ---------- новости и мероприятия ---------- */
+  function renderNews() {
+    var lang = (window.I18N && window.I18N.lang) || "ru";
+    function day(s) { return new Date(s + "T12:00:00").toLocaleDateString(lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "long", year: "numeric" }); }
+    var n = document.getElementById("news-list");
+    if (n && window.NEWS) {
+      n.innerHTML = window.NEWS.map(function (x) {
+        return '<article class="box post"><small class="muted">' + day(x.date) + '</small><h3><a href="' + x.url + '">' + t(x.title) + '</a></h3><p class="muted">' + t(x.text) + "</p></article>";
+      }).join("");
+    }
+    var ev = document.getElementById("events-list");
+    if (ev && window.EVENTS) {
+      var today = new Date().toLocaleDateString("sv-SE");
+      var next = window.EVENTS.filter(function (x) { return x.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      ev.innerHTML = next.length ? next.map(function (x) {
+        return '<article class="box post"><small class="muted">' + [day(x.date), x.time, t(x.place)].filter(Boolean).join(" · ") + "</small><h3>" + (x.url ? '<a href="' + x.url + '" target="_blank" rel="noopener">' + t(x.title) + "</a>" : t(x.title)) + "</h3></article>";
+      }).join("") : '<div class="rev-empty"><h3>' + t("Пока нет запланированных мероприятий") + "</h3><p>" + t("Когда появится дата, она будет здесь. Хотите предложить тему — напишите.") + '</p><a class="btn" href="https://t.me/ddwwks" target="_blank" rel="noopener">' + t("Написать в Telegram") + "</a></div>";
+    }
   }
 
   /* ---------- плавный переход между страницами ---------- */
@@ -460,6 +501,8 @@
   /* ---------- запуск ---------- */
   buildLayout();
   initMenu();
+  initDrop();
+  renderNews();
   initReport();
   initTransitions();
   renderServices();

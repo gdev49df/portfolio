@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-агент gDev AI — gDev</title>
+<meta name="description" content="Чат с gDev AI: вопросы об услугах, ценах, сроках и проектах gDev.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gDev">
+<meta property="og:title" content="AI-агент gDev AI — gDev">
+<meta property="og:description" content="Чат с gDev AI: вопросы об услугах, ценах, сроках и проектах gDev.">
+<meta property="og:url" content="https://gdev.uk/ai">
+<meta property="og:image" content="https://site.gdev.uk/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body data-page="ai">
+<script>try{if(!sessionStorage.getItem("gws")){sessionStorage.setItem("gws","1");document.write('<div class="intro" aria-hidden="true"><span>g<i>Dev</i></span></div>');}}catch(e){}</script>
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="wrap chat-page">
+    <div class="chat-head"><span class="ava" aria-hidden="true">g</span><div><h1>Чат с gDev AI</h1><p id="chat-mode"></p></div></div>
+    <div class="box chat">
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite" data-native-scroll></div>
+      <div class="chat-hints" id="chat-hints"></div>
+      <form class="chat-form" id="chat-form">
+        <input id="chat-input" type="text" maxlength="600" autocomplete="off" placeholder="Спросите про сайт, цену или срок" aria-label="Сообщение">
+        <button class="btn sm" type="submit">Отправить</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>
