@@ -2,7 +2,7 @@
    и впишите адрес воркера в API_URL. Пока он пустой, публиковать нельзя. */
 (function () {
   "use strict";
-  var API_URL = "";
+  var API_URL = "https://gdev-community.wsmp.workers.dev";
 
   var API = (window.GDEV_API || API_URL).replace(/\/$/, "");
   var top = document.getElementById("cm-top"), feed = document.getElementById("cm-feed");
