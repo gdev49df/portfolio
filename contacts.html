@@ -17,43 +17,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="/css/dark.css">
+<script>document.documentElement.className += " js";var th;try{th=localStorage.getItem("gws-theme")}catch(e){}document.documentElement.setAttribute("data-theme",th==="dark"||th==="light"?th:"light");</script>
 </head>
 <body data-page="contacts">
 <script>try{if(!sessionStorage.getItem("gws")){sessionStorage.setItem("gws","1");document.write('<div class="intro" aria-hidden="true"><span>g<i>Dev</i></span></div>');}}catch(e){}</script>
 <div id="site-header"></div>
 
 <main id="main">
-  <div class="page-hero">
-    <div class="wrap" data-bg="Контакты">
-      <h1 data-split>Расскажите о задаче</h1>
-      <p data-reveal style="--d:.5s">Напишите в Telegram или WhatsApp либо пройдите квиз: я получу готовое описание задачи и вернусь с ценой и сроком.</p>
+  <section class="subs-sec" id="subs-sec">
+    <div class="subs-pin">
+      <div class="wrap"><h1 class="subs" id="subs">Расскажите о задаче. Напишите, что хотите сделать, и я вернусь с ценой и сроком. Без посредников: вы общаетесь с тем, кто делает ваш сайт.</h1></div>
+      <span class="subs-hint" id="subs-hint">Листайте ↓</span>
     </div>
-  </div>
+  </section>
 
   <section>
     <div class="wrap">
-      <div class="links">
-        <a class="link-card" href="https://t.me/ddwwks" target="_blank" rel="noopener" data-reveal>
-          <div><b>Telegram</b><span>@ddwwks</span></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <a class="link-card" href="https://wa.me/77751213271" target="_blank" rel="noopener" data-reveal style="--d:.1s">
-          <div><b>WhatsApp</b><span>+7 775 121 32 71</span></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <a class="link-card" href="https://www.instagram.com/bauyrzhanov_12_/" target="_blank" rel="noopener" data-reveal style="--d:.15s">
-          <div><b>Instagram</b><span>@bauyrzhanov_12_</span></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <a class="link-card" href="mailto:work@gdev.uk" data-reveal style="--d:.2s">
-          <div><b>Email</b><span>work@gdev.uk</span></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <a class="link-card" href="/quiz" data-reveal style="--d:.4s">
-          <div><b>Квиз</b><span>Семь коротких вопросов о вашем проекте</span></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
+      <div class="cards">
+        <a class="c-card" style="--c:#229ed9" href="https://t.me/ddwwks" target="_blank" rel="noopener" data-reveal><i class="c-ic" data-ic="tg" aria-hidden="true" style="font-style:normal"></i><b>Telegram</b><span class="v">@ddwwks</span></a>
+        <a class="c-card" style="--c:#1faa53" href="https://wa.me/77751213271" target="_blank" rel="noopener" data-reveal><i class="c-ic" data-ic="wa" aria-hidden="true" style="font-style:normal"></i><b>WhatsApp</b><span class="v">+7 775 121 32 71</span></a>
+        <a class="c-card" style="--c:#d6336c" href="https://www.instagram.com/bauyrzhanov_12_/" target="_blank" rel="noopener" data-reveal><i class="c-ic" data-ic="ig" aria-hidden="true" style="font-style:normal"></i><b>Instagram</b><span class="v">@bauyrzhanov_12_</span></a>
+        <a class="c-card" style="--c:#e8791a" href="mailto:work@gdev.uk" data-reveal><i class="c-ic" data-ic="mail" aria-hidden="true" style="font-style:normal"></i><b>Email</b><span class="v">work@gdev.uk</span></a>
+        <a class="c-card" style="--c:#6d3fe0" href="/quiz" data-reveal><i class="c-ic" data-ic="quiz" aria-hidden="true" style="font-style:normal">?</i><b>Квиз</b><span class="v">Семь коротких вопросов о вашем проекте</span></a>
       </div>
     </div>
   </section>

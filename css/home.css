@@ -1091,3 +1091,14 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 1180px) { .hnav { display: none; } .hdr .logo { margin-right: auto; } .menu-btn { display: inline-flex; } }
 @media (max-height: 640px) { .mnav { justify-content: flex-start; overflow-y: auto; } }
 .mnav a { font-size: clamp(20px, min(5vw, 4.4vh), 40px); }
+
+/* переключатель темы */
+.theme-btn { position: relative; display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 8px; margin-left: auto; }
+.theme-btn svg { grid-area: 1 / 1; width: 20px; height: 20px; transition: opacity .35s, transform .5s cubic-bezier(.2,.9,.25,1.2); }
+.theme-btn .sun, html[data-theme="dark"] .theme-btn .moon { opacity: 0; transform: rotate(-90deg) scale(.4); }
+html[data-theme="dark"] .theme-btn .sun { opacity: 1; transform: none; }
+.hnav + .theme-btn { margin-left: 0; }
+.hdr .theme-btn + .lang { margin-left: -14px; }
+@media (max-width: 1180px) { .hdr .logo { margin-right: auto; } .hnav + .theme-btn { margin-left: 0; } }
+html.theming, html.theming *, html.theming *::before, html.theming *::after { transition: background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease, box-shadow .5s ease !important; transition-delay: 0s !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .55s; animation-timing-function: ease; }

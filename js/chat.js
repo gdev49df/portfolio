@@ -1,4 +1,4 @@
-/* Чат gDev AI.
+/* Чат gDi.
    Пока AI_URL пустой, отвечает по готовой базе (без сервера). Чтобы подключить нейросеть,
    разверните worker/gdev-ai.js в Cloudflare и впишите сюда адрес воркера. */
 (function () {
@@ -69,7 +69,7 @@
     log.appendChild(m);
     function end() { if (link) addLink(m, link); if (done) done(); }
     if (who === "wait") {
-      m.setAttribute("aria-label", t("gDev AI печатает"));
+      m.setAttribute("aria-label", t("gDi печатает"));
       m.innerHTML = "<i></i><i></i><i></i>";
     } else if (who === "me" || calm) { m.textContent = text; end(); }
     else type(m, text, end);
@@ -110,5 +110,5 @@
     hints.appendChild(b);
   });
   form.addEventListener("submit", function (e) { e.preventDefault(); if (busy) return; send(input.value); input.value = ""; });
-  add(t("Здравствуйте! Я gDev AI. Спросите про услуги, цены, сроки или проекты."));
+  add(t("Здравствуйте! Я gDi. Спросите про услуги, цены, сроки или проекты."));
 })();

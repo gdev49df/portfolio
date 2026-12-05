@@ -57,6 +57,9 @@
           var on = n[3].some(function (x) { return x[0] === page; });
           return '<div class="drop"><button type="button" class="drop-btn' + (on ? " on" : "") + '" aria-expanded="false">' + n[2] + '</button><div class="drop-list">' + n[3].map(a).join("") + "</div></div>";
         }).join("") + "</nav>" +
+        '<button type="button" class="theme-btn" aria-label="' + t("Сменить тему") + '">' +
+        '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>' +
+        '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>' +
         '<div class="drop lang"><button type="button" class="drop-btn lang-btn" aria-expanded="false" aria-label="' + t("Язык") + '">' +
         '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.500 18.500 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.500 5.500 12 3Z"/></svg>' +
         '</button><div class="drop-list">' + langs + "</div></div>" +
@@ -142,6 +145,57 @@
       d.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hover = !d.classList.contains("open"); set(true); } });
       d.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") set(false); });
     });
+  }
+
+  /* ---------- тема ---------- */
+  function initTheme() {
+    var root = document.documentElement, b = document.querySelector(".theme-btn"), timer;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function paint(th) {
+      root.setAttribute("data-theme", th);
+      if (meta) meta.setAttribute("content", th === "dark" ? (page === "home" ? "#020203" : "#0b0c10") : "#ffffff");
+    }
+    paint(root.getAttribute("data-theme"));
+    // возврат кнопкой «назад»: подхватить тему, выбранную на другой странице
+    window.addEventListener("pageshow", function () {
+      try { var s = localStorage.getItem("gws-theme"); if (s === "dark" || s === "light") paint(s); } catch (e) {}
+    });
+    if (!b) return;
+    b.addEventListener("click", function () {
+      var th = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try { localStorage.setItem("gws-theme", th); } catch (e) {}
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { paint(th); return; }
+      if (document.startViewTransition) { document.startViewTransition(function () { paint(th); }); return; }
+      root.classList.add("theming");
+      paint(th);
+      clearTimeout(timer);
+      timer = setTimeout(function () { root.classList.remove("theming"); }, 600);
+    });
+  }
+
+  /* ---------- контакты: значки и текст-субтитры ---------- */
+  function initContacts() {
+    document.querySelectorAll(".c-ic[data-ic]").forEach(function (el) {
+      var ic = window.ICONS && window.ICONS[el.getAttribute("data-ic")];
+      if (ic) el.innerHTML = ic;
+    });
+    var el = document.getElementById("subs"), sec = document.getElementById("subs-sec"), hint = document.getElementById("subs-hint");
+    if (!el || !sec) return;
+    var text = el.textContent.trim();
+    el.setAttribute("aria-label", text);
+    el.innerHTML = text.split(/\s+/).map(function (w) { return '<span aria-hidden="true">' + w + "</span>"; }).join(" ");
+    var words = el.querySelectorAll("span");
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function paint() {
+      var r = sec.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - window.innerHeight)));
+      var n = calm ? words.length : Math.round(Math.min(1, p * 1.12) * words.length);
+      words.forEach(function (w, i) { w.classList.toggle("lit", i < Math.max(n, 3)); });
+      if (hint) hint.classList.toggle("off", p > .05);
+    }
+    window.addEventListener("scroll", paint, { passive: true });
+    window.addEventListener("resize", paint);
+    paint();
   }
 
   /* ---------- новости и мероприятия ---------- */
@@ -506,6 +560,8 @@
   buildLayout();
   initMenu();
   initDrop();
+  initTheme();
+  initContacts();
   renderNews();
   initReport();
   initTransitions();

@@ -4,7 +4,47 @@
   "use strict";
 
   var T = {
-    "gDev AI печатает": ["gDev AI жазып жатыр", "gDev AI is typing"],
+    "Расскажите о задаче. Напишите, что хотите сделать, и я вернусь с ценой и сроком. Без посредников: вы общаетесь с тем, кто делает ваш сайт.": ["Тапсырмаңыз туралы айтыңыз. Не істегіңіз келетінін жазыңыз, мен баға мен мерзімді айтамын. Делдалсыз: сайтыңызды жасайтын адаммен тікелей сөйлесесіз.", "Tell me about your task. Write what you want to build, and I will come back with a price and a timeline. No middlemen: you talk to the person who builds your site."],
+    "Листайте ↓": ["Төмен айналдырыңыз ↓", "Scroll ↓"],
+    "На сайте нет рекламных трекеров и аналитики. Аккаунт нужен только для постов в комьюнити; остальные разделы работают без него и не сохраняют ваши данные на серверах.": ["Сайтта жарнамалық трекерлер мен аналитика жоқ. Аккаунт тек қауымдастықтағы жазбалар үшін керек; қалған бөлімдер онсыз жұмыс істейді және деректеріңізді серверде сақтамайды.", "The site has no advertising trackers or analytics. An account is needed only for community posts; the other sections work without it and do not store your data on servers."],
+    "Аккаунты и посты в комьюнити": ["Қауымдастықтағы аккаунттар мен жазбалар", "Community accounts and posts"],
+    "Для постов нужны логин и пароль, почту и телефон я не спрашиваю. Пароль хранится только в виде хеша. Логин, посты, ответы и отметки «нравится» хранятся в базе Cloudflare D1, посты и логин видны всем. Для защиты от спама на время сохраняется хеш IP-адреса. Вход запоминается в браузере на 30 дней. Свой пост или весь аккаунт можно удалить на странице комьюнити.": ["Жазба қалдыру үшін логин мен құпиясөз керек, пошта мен телефон сұралмайды. Құпиясөз тек хеш түрінде сақталады. Логин, жазбалар, жауаптар мен «ұнайды» белгілері Cloudflare D1 базасында сақталады, жазбалар мен логин бәріне көрінеді. Спамнан қорғау үшін IP-мекенжайдың хеші уақытша сақталады. Кіру браузерде 30 күн есте сақталады. Өз жазбаңызды немесе бүкіл аккаунтты қауымдастық бетінде жоюға болады.", "Posting requires a login and password; I do not ask for email or phone. The password is stored only as a hash. Login, posts, replies and likes are stored in a Cloudflare D1 database; posts and logins are public. To prevent spam a hash of your IP address is kept temporarily. Sign-in is remembered in the browser for 30 days. You can delete your post or whole account on the community page."],
+    "Логин": ["Логин", "Login"],
+    "Пароль": ["Құпиясөз", "Password"],
+    "Войти": ["Кіру", "Sign in"],
+    "Регистрация": ["Тіркелу", "Sign up"],
+    "Создать аккаунт": ["Аккаунт ашу", "Create account"],
+    "У меня уже есть аккаунт": ["Менде аккаунт бар", "I already have an account"],
+    "Чтобы писать посты, войдите по логину и паролю.": ["Жазба қалдыру үшін логин мен құпиясөзбен кіріңіз.", "Sign in with a login and password to post."],
+    "Восстановить пароль нельзя, сохраните его. Регистрируясь, вы соглашаетесь с политикой конфиденциальности.": ["Құпиясөзді қалпына келтіру мүмкін емес, сақтап қойыңыз. Тіркелу арқылы құпиялылық саясатымен келісесіз.", "Passwords cannot be recovered, so save it. By signing up you agree to the privacy policy."],
+    "Посты ещё не подключены: аккаунты заработают после запуска сервера.": ["Жазбалар әлі қосылмаған: аккаунттар сервер іске қосылғаннан кейін жұмыс істейді.", "Posts are not connected yet: accounts will work once the server is running."],
+    "Здесь будут посты участников.": ["Мұнда қатысушылардың жазбалары болады.", "Members' posts will appear here."],
+    "Что нового?": ["Не жаңалық?", "What's new?"],
+    "Опубликовать": ["Жариялау", "Post"],
+    "Выйти": ["Шығу", "Sign out"],
+    "Удалить аккаунт": ["Аккаунтты жою", "Delete account"],
+    "Нажмите ещё раз: аккаунт и посты удалятся": ["Тағы басыңыз: аккаунт пен жазбалар жойылады", "Press again: account and posts will be deleted"],
+    "только что": ["жаңа ғана", "just now"],
+    "Нравится": ["Ұнайды", "Like"],
+    "Ответы": ["Жауаптар", "Replies"],
+    "Ваш ответ": ["Жауабыңыз", "Your reply"],
+    "Ответить": ["Жауап беру", "Reply"],
+    "Удалить": ["Жою", "Delete"],
+    "Точно удалить?": ["Расымен жою керек пе?", "Delete for sure?"],
+    "Пожаловаться": ["Шағымдану", "Report"],
+    "Пока нет постов. Напишите первым.": ["Әзірге жазба жоқ. Бірінші болып жазыңыз.", "No posts yet. Be the first."],
+    "Показать ещё": ["Тағы көрсету", "Show more"],
+    "Не получилось загрузить посты.": ["Жазбаларды жүктеу мүмкін болмады.", "Could not load posts."],
+    "Не получилось. Проверьте интернет и попробуйте ещё раз": ["Болмады. Интернетті тексеріп, қайталап көріңіз", "Something went wrong. Check your connection and try again"],
+    "Логин: 3–20 символов, латинские буквы, цифры и _": ["Логин: 3–20 таңба, латын әріптері, сандар және _", "Login: 3–20 characters, Latin letters, digits and _"],
+    "Пароль: от 8 до 72 символов": ["Құпиясөз: 8-ден 72 таңбаға дейін", "Password: 8 to 72 characters"],
+    "Такой логин уже занят": ["Бұл логин бос емес", "This login is taken"],
+    "Неверный логин или пароль": ["Логин немесе құпиясөз қате", "Wrong login or password"],
+    "Слишком часто. Попробуйте чуть позже": ["Тым жиі. Сәл кейінірек көріңіз", "Too often. Try a bit later"],
+    "Войдите ещё раз": ["Қайта кіріңіз", "Sign in again"],
+    "Напишите текст поста": ["Жазба мәтінін жазыңыз", "Write your post"],
+    "Сменить тему": ["Тақырыпты ауыстыру", "Switch theme"],
+    "gDi печатает": ["gDi жазып жатыр", "gDi is typing"],
     "Комьюнити": ["Қауымдастық", "Community"],
     "Новости gDev": ["gDev жаңалықтары", "gDev news"],
     "Мероприятия": ["Іс-шаралар", "Events"],
@@ -20,12 +60,12 @@
     "Пока нет запланированных мероприятий": ["Әзірге жоспарланған іс-шара жоқ", "No events planned yet"],
     "Когда появится дата, она будет здесь. Хотите предложить тему — напишите.": ["Күні белгілі болғанда осында шығады. Тақырып ұсынғыңыз келсе, жазыңыз.", "Dates will appear here. If you want to suggest a topic, send a message."],
     "Сайт gDev в новом формате": ["gDev сайты жаңа форматта", "The gDev site has a new format"],
-    "Новые страницы кейсов, комьюнити и чат gDev AI.": ["Кейстердің жаңа беттері, қауымдастық және gDev AI чаты.", "New case pages, community and the gDev AI chat."],
+    "Новые страницы кейсов, комьюнити и чат gDi.": ["Кейстердің жаңа беттері, қауымдастық және gDi чаты.", "New case pages, community and the gDi chat."],
     "Условия работы на сайте": ["Жұмыс шарттары сайтта", "Terms of work are on the site"],
     "Добавили страницу с общими правилами работы над проектом.": ["Жобамен жұмыс істеудің жалпы ережелері бар бет қосылды.", "Added a page with the general rules of working on a project."],
     "tapty. в портфолио": ["tapty. портфолиода", "tapty. added to the portfolio"],
     "Маркет объявлений по Казахстану: сайт и приложение для телефона.": ["Қазақстан бойынша хабарландыру маркеті: сайт және телефонға арналған қосымша.", "A classifieds market for Kazakhstan: website and phone app."],
-    "Чат с gDev AI": ["gDev AI чаты", "Chat with gDev AI"],
+    "Чат с gDi": ["gDi чаты", "Chat with gDi"],
     "Спросите про сайт, цену или срок": ["Сайт, баға немесе мерзім туралы сұраңыз", "Ask about a website, price or timeline"],
     "Сообщение": ["Хабарлама", "Message"],
     "PWA — это сайт, который ставится на экран телефона и работает как приложение. Цена от $130, срок от 7 дней.": ["PWA — телефон экранына орнатылып, қосымша сияқты жұмыс істейтін сайт. Бағасы $130 бастап, мерзімі 7 күннен бастап.", "A PWA is a website that installs to the phone screen and works like an app. From $130, from 7 days."],
@@ -41,7 +81,7 @@
     "Какие у вас проекты?": ["Қандай жобаларыңыз бар?", "What projects do you have?"],
     "Что такое PWA?": ["PWA деген не?", "What is a PWA?"],
     "Как связаться?": ["Қалай байланысуға болады?", "How to contact?"],
-    "Здравствуйте! Я gDev AI. Спросите про услуги, цены, сроки или проекты.": ["Сәлеметсіз бе! Мен gDev AI. Қызметтер, бағалар, мерзімдер немесе жобалар туралы сұраңыз.", "Hello! I'm gDev AI. Ask about services, prices, timelines or projects."],
+    "Здравствуйте! Я gDi. Спросите про услуги, цены, сроки или проекты.": ["Сәлеметсіз бе! Мен gDi. Қызметтер, бағалар, мерзімдер немесе жобалар туралы сұраңыз.", "Hello! I'm gDi. Ask about services, prices, timelines or projects."],
     "Ғалым — дизайнер и разработчик из Астаны. Один исполнитель на весь проект.": ["Ғалым — Астанадан келген дизайнер және әзірлеуші. Бүкіл жобаға бір орындаушы.", "Ghalym is a designer and developer from Astana. One person for the whole project."],
     "Ғалым, gDev": ["Ғалым, gDev", "Ghalym, gDev"],
     "Подробнее обо мне": ["Мен туралы толығырақ", "More about me"],
@@ -903,9 +943,9 @@
     ],
 
     /* ---------- политика конфиденциальности ---------- */
-    "Эта страница объясняет, какие данные использует сайт gDev и как они хранятся. Обновлено 4 декабря 2026.": [
-      "Бұл бет gDev сайты қандай деректерді пайдаланатынын және олардың қалай сақталатынын түсіндіреді. 2026 жылғы 4 желтоқсанда жаңартылды.",
-      "This page explains what data the gDev website uses and how it is stored. Updated December 4, 2026."
+    "Эта страница объясняет, какие данные использует сайт gDev и как они хранятся. Обновлено 5 декабря 2026.": [
+      "Бұл бет gDev сайты қандай деректерді пайдаланатынын және олардың қалай сақталатынын түсіндіреді. 2026 жылғы 5 желтоқсанда жаңартылды.",
+      "This page explains what data the gDev website uses and how it is stored. Updated December 5, 2026."
     ],
     "Кто отвечает за сайт": ["Сайт үшін кім жауап береді", "Who runs the site"],
     "Сайт ведёт gDev (Астана, Казахстан). По вопросам о данных пишите в Telegram @ddwwks или в WhatsApp +7 775 121 32 71.": [
@@ -923,9 +963,9 @@
       "In the quiz you enter your name, contact and a project description, and in the cost estimate block you choose a site type and can describe the task. The site does not send this data anywhere by itself. When you press “Send” in the quiz or “Discuss in Telegram” in the estimate, the site assembles the message text and opens Telegram with it (in the quiz the text is also copied to the clipboard). The message reaches me only if you send it yourself in Telegram or WhatsApp. The “Report a mistake” window works the same way; it opens with Ctrl+Enter or from the link in the footer: the message text and the page address reach Telegram only if you send them yourself."
     ],
     "Что сохраняется в браузере": ["Браузерде не сақталады", "What is saved in your browser"],
-    "Для работы сайта используется память браузера: выбранный язык интерфейса и отметка о том, что вы уже видели заставку при первом заходе. Это не персональные данные, их можно удалить в настройках браузера.": [
-      "Сайт жұмысы үшін браузер жады қолданылады: таңдалған интерфейс тілі және алғашқы кіргенде кіріспе экранын көргеніңіз туралы белгі. Бұл жеке деректер емес, оларды браузер баптауларында жоюға болады.",
-      "The site uses browser storage for the interface language you chose and a mark that you have already seen the intro screen on your first visit. This is not personal data and you can delete it in your browser settings."
+    "Для работы сайта используется память браузера: выбранный язык интерфейса, выбранная тема и отметка о том, что вы уже видели заставку при первом заходе. Это не персональные данные, их можно удалить в настройках браузера.": [
+      "Сайт жұмысы үшін браузер жады қолданылады: таңдалған интерфейс тілі, таңдалған тема және алғашқы кіргенде кіріспе экранын көргеніңіз туралы белгі. Бұл жеке деректер емес, оларды браузер баптауларында жоюға болады.",
+      "The site uses browser storage for the interface language and theme you chose and a mark that you have already seen the intro screen on your first visit. This is not personal data and you can delete it in your browser settings."
     ],
     "Сторонние сервисы": ["Үшінші тарап сервистері", "Third-party services"],
     "Шрифты загружаются с Google Fonts, поэтому браузер обращается к серверам Google. Сайт размещён на GitHub Pages, и хостинг может записывать технические данные запросов, например IP-адрес. На страницах кейсов сайты проектов открываются во встроенном окне, поэтому браузер обращается и к их серверам. Эти сайты, а также Telegram, WhatsApp и Instagram, работают по своим правилам.": [

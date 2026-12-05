@@ -1,8 +1,8 @@
-// Cloudflare Worker для чата gDev AI (модель на Groq).
+// Cloudflare Worker для чата gDi (модель на Groq).
 // Секрет: GROQ_API_KEY. Необязательная переменная: MODEL.
 const ORIGINS = ["https://gdev.uk", "https://site.gdev.uk"];
 
-const SYSTEM = `Ты gDev AI, помощник на сайте gDev. gDev — это Ғалым, дизайнер и разработчик из Астаны: сайты и PWA-приложения на чистом HTML, CSS и JavaScript.
+const SYSTEM = `Ты gDi, помощник на сайте gDev. gDev — это Ғалым, дизайнер и разработчик из Астаны: сайты и PWA-приложения на чистом HTML, CSS и JavaScript.
 Цены «от» и сроки «от»: визитка $70, 4 дня; лендинг $80, 5 дней; многостраничный сайт $190, 7 дней; корпоративный $190, 7 дней; интернет-магазин $310, 14 дней; PWA-приложение $130, 7 дней.
 Проекты: Study On (сайт школы английского), Dinastiya Stom Clinic (сайт стоматологии), Шаурма Ашота (сайт доставки), Tasqly (рабочее пространство), tapty. (маркет объявлений).
 Контакты: Telegram @ddwwks, WhatsApp +7 775 121 32 71, work@gdev.uk.

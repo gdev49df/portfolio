@@ -17,35 +17,34 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="/css/dark.css">
+<script>document.documentElement.className += " js";var th;try{th=localStorage.getItem("gws-theme")}catch(e){}document.documentElement.setAttribute("data-theme",th==="dark"||th==="light"?th:"light");</script>
 </head>
 <body data-page="community">
 <script>try{if(!sessionStorage.getItem("gws")){sessionStorage.setItem("gws","1");document.write('<div class="intro" aria-hidden="true"><span>g<i>Dev</i></span></div>');}}catch(e){}</script>
 <div id="site-header"></div>
 
 <main id="main">
-  <div class="page-hero">
-    <div class="wrap narrow">
-      <h1>Комьюнити</h1>
-      <p>Здесь новости gDev, мероприятия и способы быть на связи.</p>
+  <div class="wrap cm">
+    <h1>Комьюнити</h1>
+    <nav class="cm-nav">
+      <a href="/news">Новости gDev</a>
+      <a href="/events">Мероприятия</a>
+      <a href="/reviews">Отзывы клиентов</a>
+      <a href="https://t.me/ddwwks" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.instagram.com/bauyrzhanov_12_/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <div class="cm-box">
+      <div class="cm-compose cm-pad" id="cm-top"></div>
+      <div id="cm-feed"></div>
     </div>
   </div>
-  <section>
-    <div class="wrap narrow">
-      <div class="links">
-        <a class="link-card" href="/news"><div><b>Новости gDev</b><span>Что нового на сайте и в портфолио</span></div><span class="arr" aria-hidden="true">›</span></a>
-        <a class="link-card" href="/events"><div><b>Мероприятия</b><span>Встречи и события gDev</span></div><span class="arr" aria-hidden="true">›</span></a>
-        <a class="link-card" href="https://t.me/ddwwks" target="_blank" rel="noopener"><div><b>Telegram</b><span>Задать вопрос или предложить идею</span></div><span class="arr" aria-hidden="true">›</span></a>
-        <a class="link-card" href="https://www.instagram.com/bauyrzhanov_12_/" target="_blank" rel="noopener"><div><b>Instagram</b><span>Следить за работами</span></div><span class="arr" aria-hidden="true">›</span></a>
-        <a class="link-card" href="/reviews"><div><b>Отзывы клиентов</b><span>Что говорят заказчики</span></div><span class="arr" aria-hidden="true">›</span></a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <div id="site-footer"></div>
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
+<script src="js/community.js"></script>
 </body>
 </html>
