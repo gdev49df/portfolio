@@ -1109,7 +1109,7 @@ h1, h2, h3 { text-wrap: balance; }
 .tags button[aria-pressed="true"] { color: var(--accent); }
 .cover.tilting, .cover::after { box-shadow: none; }
 .cover::after { content: none; }
-.ftr { background: #fff; border-top: 1px solid var(--line); margin-top: 56px; }
+.ftr { background: var(--bg); border-top: 1px solid var(--line); margin-top: 56px; }
 .big-logo { background: linear-gradient(180deg, rgba(23,24,28,.12), rgba(23,24,28,0) 85%); -webkit-background-clip: text; background-clip: text; }
 .rep { background: rgba(23,24,28,.45); }
 .rep-box { box-shadow: 0 30px 80px rgba(23,24,28,.25); }
