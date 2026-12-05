@@ -160,7 +160,13 @@
     if (!a) return;
     try { if (localStorage.getItem("gdev-token")) user = JSON.parse(localStorage.getItem("gdev-user")); } catch (e) {}
     a.innerHTML = PERSON;
-    if (user && user.login) {
+    if (user && user.login && user.avatar) {
+      var img = new Image();
+      img.alt = "";
+      img.onerror = function () { delete user.avatar; try { localStorage.setItem("gdev-user", JSON.stringify(user)); } catch (e) {} window.paintAccount(); };
+      img.src = user.avatar;
+      a.replaceChildren(img);
+    } else if (user && user.login) {
       var s = document.createElement("span");
       s.textContent = user.login.charAt(0);
       s.style.background = window.userColor(user.login);
@@ -198,7 +204,7 @@
 
   /* ---------- контакты: текст-субтитры ---------- */
   function initContacts() {
-    var el = document.getElementById("subs"), sec = document.getElementById("subs-sec"), hint = document.getElementById("subs-hint");
+    var el = document.getElementById("subs"), sec = document.getElementById("subs-sec");
     if (!el || !sec) return;
     var text = el.textContent.trim();
     el.setAttribute("aria-label", text);
@@ -210,7 +216,6 @@
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - window.innerHeight)));
       var n = calm ? words.length : Math.round(Math.min(1, p * 1.12) * words.length);
       words.forEach(function (w, i) { w.classList.toggle("lit", i < Math.max(n, 3)); });
-      if (hint) hint.classList.toggle("off", p > .05);
     }
     window.addEventListener("scroll", paint, { passive: true });
     window.addEventListener("resize", paint);

@@ -407,3 +407,4 @@ html[data-theme="dark"] .chat-head .ava { border-radius: 50%; color: #fff; }
 html[data-theme="dark"] .vac-chips .live { color: #4ade80; }
 html[data-theme="dark"] .cm-acts button[aria-pressed="true"] { color: #ff6b98; }
 html[data-theme="dark"] .cm-err { color: #ff8a8a; }
+html[data-theme="dark"] .chat-hints button:hover, html[data-theme="dark"] .chat-hints button:focus-visible { color: var(--accent); border-color: var(--accent); background: rgba(139,92,246,.14); }

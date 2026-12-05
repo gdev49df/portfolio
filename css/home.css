@@ -1107,3 +1107,8 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
 .hdr .acc { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 8px; color: var(--text); }
 .hdr .acc:hover { background: rgba(128,128,140,.14); }
 .hdr .acc span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-size: 14px; font-weight: 700; text-transform: uppercase; }
+
+/* обводка карточек проектов везде фиолетовая */
+.cover { border: 1px solid #7c5ce0 !important; }
+.sc-card:hover .cover, .sc-card:focus-visible .cover, .sc-pic:hover .cover, .work:hover .cover, .cover.tilting { border-color: #a78bfa !important; }
+.sheet .cover { border-width: 0 0 1px !important; }
