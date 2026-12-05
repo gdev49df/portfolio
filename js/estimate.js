@@ -11,13 +11,13 @@
 
   // прайс студии, доллары. те же числа в карточках услуг
   var TYPES = [
-    { id: "card", name: "Сайт-визитка", price: 70, days: 4 },
-    { id: "land", name: "Лендинг", price: 80, days: 5 },
-    { id: "multi", name: "Многостраничный сайт", price: 190, days: 7 },
-    { id: "corp", name: "Корпоративный сайт", price: 190, days: 7 },
-    { id: "shop", name: "Интернет-магазин", price: 310, days: 14 }
+    { id: "card", name: "Сайт-визитка", price: 90, days: 4 },
+    { id: "land", name: "Лендинг", price: 150, days: 5 },
+    { id: "multi", name: "Многостраничный сайт", price: 250, days: 7 },
+    { id: "corp", name: "Корпоративный сайт", price: 350, days: 7 },
+    { id: "shop", name: "Интернет-магазин", price: 500, days: 14 }
   ];
-  var PWA = { name: "PWA-приложение", price: 130, days: 7 };
+  var PWA = { name: "PWA-приложение", price: 300, days: 7 };
   var PWA_SITE = { name: "PWA-версия сайта", price: 50, days: 3, why: "Манифест, иконки, офлайн-режим через Service Worker и установка на экран телефона" }; // установка и офлайн для сайта
   var ADD = [
     { id: "pay", name: "Онлайн-оплата", price: 80, days: 3 },
