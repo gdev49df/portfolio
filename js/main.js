@@ -60,6 +60,7 @@
         '<button type="button" class="theme-btn" aria-label="' + t("Сменить тему") + '">' +
         '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>' +
         '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>' +
+        '<a class="acc" href="/community#account" aria-label="' + t("Аккаунт") + '"></a>' +
         '<div class="drop lang"><button type="button" class="drop-btn lang-btn" aria-expanded="false" aria-label="' + t("Язык") + '">' +
         '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.500 18.500 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.500 5.500 12 3Z"/></svg>' +
         '</button><div class="drop-list">' + langs + "</div></div>" +
@@ -147,6 +148,28 @@
     });
   }
 
+  /* ---------- значок аккаунта в шапке ---------- */
+  var PERSON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5"/></svg>';
+  window.userColor = function (name) {
+    var h = 0;
+    for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+    return "hsl(" + h + " 55% 48%)";
+  };
+  window.paintAccount = function () {
+    var a = document.querySelector(".acc"), user = null;
+    if (!a) return;
+    try { if (localStorage.getItem("gdev-token")) user = JSON.parse(localStorage.getItem("gdev-user")); } catch (e) {}
+    a.innerHTML = PERSON;
+    if (user && user.login) {
+      var s = document.createElement("span");
+      s.textContent = user.login.charAt(0);
+      s.style.background = window.userColor(user.login);
+      a.replaceChildren(s);
+    }
+  };
+  window.addEventListener("storage", function () { window.paintAccount(); });
+  window.addEventListener("pageshow", function () { window.paintAccount(); });
+
   /* ---------- тема ---------- */
   function initTheme() {
     var root = document.documentElement, b = document.querySelector(".theme-btn"), timer;
@@ -173,12 +196,8 @@
     });
   }
 
-  /* ---------- контакты: значки и текст-субтитры ---------- */
+  /* ---------- контакты: текст-субтитры ---------- */
   function initContacts() {
-    document.querySelectorAll(".c-ic[data-ic]").forEach(function (el) {
-      var ic = window.ICONS && window.ICONS[el.getAttribute("data-ic")];
-      if (ic) el.innerHTML = ic;
-    });
     var el = document.getElementById("subs"), sec = document.getElementById("subs-sec"), hint = document.getElementById("subs-hint");
     if (!el || !sec) return;
     var text = el.textContent.trim();
@@ -561,6 +580,7 @@
   initMenu();
   initDrop();
   initTheme();
+  window.paintAccount();
   initContacts();
   renderNews();
   initReport();

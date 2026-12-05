@@ -52,10 +52,12 @@
   function remember(d) {
     token = d.token; user = d.user;
     try { localStorage.setItem("gdev-token", token); localStorage.setItem("gdev-user", JSON.stringify(user)); } catch (e) {}
+    window.paintAccount();
   }
   function forget() {
     token = null; user = null;
     try { localStorage.removeItem("gdev-token"); localStorage.removeItem("gdev-user"); } catch (e) {}
+    window.paintAccount();
   }
 
   function field(type, name, auto) {
@@ -64,64 +66,137 @@
     return i;
   }
 
-  /* ---------- вход и регистрация ---------- */
-  function authForm() {
-    var reg = mode === "register";
+  /* ---------- вход и регистрация: строка в ленте и окно ---------- */
+  var dlg = null;
+
+  function guestRow() {
+    var row = el("div", "cm-guest");
+    var ava = el("span", "cm-ava cm-anon");
+    ava.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5"/></svg>';
+    row.append(ava,
+      button("cm-fake", t("Что нового?"), function () { openAuth("login"); }),
+      button("btn sm", t("Войти"), function () { openAuth("login"); }));
+    return row;
+  }
+
+  function dialog() {
+    if (!dlg) {
+      dlg = el("dialog", "cm-dlg");
+      dlg.setAttribute("aria-label", t("Аккаунт"));
+      var downOutside = false; // закрываем по клику мимо окна, но не при выделении текста
+      dlg.addEventListener("pointerdown", function (e) { downOutside = e.target === dlg; });
+      dlg.addEventListener("click", function (e) { if (downOutside && e.target === dlg) dlg.close(); });
+      document.querySelector(".cm").append(dlg);
+    }
+    return dlg;
+  }
+  function fill(d, nodes) {
+    var close = button("cm-x", "×", function () { d.close(); });
+    close.setAttribute("aria-label", t("Закрыть"));
+    var box = el("div", "cm-sheet");
+    box.append.apply(box, [close].concat(nodes));
+    d.textContent = "";
+    d.append(box);
+  }
+  function openAuth(next) {
+    mode = next;
+    dialog();
+    drawAuth();
+    if (!dlg.open) dlg.showModal();
+    var first = dlg.querySelector("input");
+    if (first) first.focus();
+  }
+
+  function drawAuth() {
+    var login = field("text", "Логин", "username"), pass = field("password", "Пароль", "current-password");
+    login.maxLength = 20; pass.maxLength = 72; login.autocapitalize = "none"; login.spellcheck = false;
+
+    var tabs = el("div", "cm-tabs");
+    var hint = el("p", "cm-muted"), err = el("p", "cm-err"), terms = el("p", "cm-muted cm-terms");
+    err.setAttribute("role", "alert");
+    var go = el("button", "btn cm-go");
+    go.type = "submit";
+
+    function set(next) {
+      mode = next;
+      var reg = mode === "register";
+      tabs.dataset.mode = mode;
+      tabs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m === mode)); });
+      go.textContent = t(reg ? "Создать аккаунт" : "Войти");
+      pass.autocomplete = reg ? "new-password" : "current-password";
+      hint.textContent = reg ? t("Логин: латинские буквы, цифры и _. Пароль: от 8 символов.") : "";
+      terms.textContent = reg ? t("Восстановить пароль нельзя, сохраните его. Регистрируясь, вы соглашаетесь с политикой конфиденциальности.") : "";
+      err.textContent = "";
+    }
+    ["login", "register"].forEach(function (m) {
+      var b = button("", t(m === "login" ? "Вход" : "Регистрация"), function () { set(m); });
+      b.dataset.m = m;
+      tabs.append(b);
+    });
+
+    var eye = button("cm-eye", t("Показать"), function () {
+      var hide = pass.type === "password";
+      pass.type = hide ? "text" : "password";
+      eye.textContent = t(hide ? "Скрыть" : "Показать");
+    });
+    var passBox = el("div", "cm-pass");
+    passBox.append(pass, eye);
+
     var f = el("form", "cm-auth");
     f.noValidate = true;
-    var login = field("text", "Логин", "username"), pass = field("password", "Пароль", reg ? "new-password" : "current-password");
-    login.maxLength = 20; pass.maxLength = 72; login.autocapitalize = "none";
-    var err = el("p", "cm-err");
-    var go = el("button", "btn sm", t(reg ? "Создать аккаунт" : "Войти"));
-    go.type = "submit";
-    var row = el("div", "cm-row");
-    row.append(go, button("cm-link", t(reg ? "У меня уже есть аккаунт" : "Регистрация"), function () { mode = reg ? "login" : "register"; drawTop(); }));
-    f.append(el("p", "cm-note", t("Чтобы писать посты, войдите по логину и паролю.")), login, pass, err, row);
-    if (reg) f.append(el("p", "cm-muted", t("Восстановить пароль нельзя, сохраните его. Регистрируясь, вы соглашаетесь с политикой конфиденциальности.")));
+    f.append(tabs, login, passBox, hint, err, go, terms);
+    set(mode);
     if (!API) {
-      f.prepend(el("p", "cm-err", t("Посты ещё не подключены: аккаунты заработают после запуска сервера.")));
+      err.textContent = t("Посты ещё не подключены: аккаунты заработают после запуска сервера.");
       go.disabled = login.disabled = pass.disabled = true;
     }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!API) return;
+      if (!API || go.disabled) return;
       go.disabled = true; err.textContent = "";
-      api(reg ? "/register" : "/login", "POST", { login: login.value, password: pass.value })
-        .then(function (d) { remember(d); drawTop(); load(); })
-        .catch(function (x) { err.textContent = message(x.code); go.disabled = false; });
+      api(mode === "register" ? "/register" : "/login", "POST", { login: login.value, password: pass.value })
+        .then(function (d) { remember(d); dlg.close(); drawTop(); load(); })
+        .catch(function (x) { err.textContent = message(x.code); })
+        .then(function () { go.disabled = false; });
     });
-    return f;
+
+    fill(dlg, [el("h2", "", t("Комьюнити") + " gDev"), el("p", "cm-note", t("Чтобы писать посты, войдите по логину и паролю.")), f]);
   }
 
   /* ---------- новый пост ---------- */
+  function avatar(name, cls) {
+    var a = el("span", "cm-ava" + (cls ? " " + cls : ""), name.charAt(0));
+    a.style.background = window.userColor(name);
+    a.setAttribute("aria-hidden", "true");
+    return a;
+  }
+
   function composer() {
-    var box = el("form");
+    var box = el("form", "cm-new");
     var area = el("textarea");
-    area.maxLength = 500; area.rows = 2; area.placeholder = t("Что нового?"); area.setAttribute("aria-label", t("Что нового?"));
-    var count = el("span", "cm-muted", "0 / 500"), err = el("p", "cm-err");
+    area.maxLength = 500; area.rows = 1; area.placeholder = t("Что нового?"); area.setAttribute("aria-label", t("Что нового?"));
+    var count = el("span", "cm-muted"), err = el("p", "cm-err");
     var go = el("button", "btn sm", t("Опубликовать"));
     go.type = "submit"; go.disabled = true;
-    area.addEventListener("input", function () { count.textContent = area.value.length + " / 500"; go.disabled = !area.value.trim(); });
-    var who = el("div", "cm-row");
-    var del = button("cm-muted", t("Удалить аккаунт"), function () {
-      if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = t("Нажмите ещё раз: аккаунт и посты удалятся"); return; }
-      api("/me", "DELETE").then(function () { forget(); drawTop(); load(); }).catch(function (x) { err.textContent = message(x.code); });
-    });
-    who.append(el("b", "", "@" + user.login), button("cm-link", t("Выйти"), function () {
-      api("/logout", "POST").catch(function () {});
-      forget(); drawTop(); load();
-    }));
-    var row = el("div", "cm-row");
-    row.append(count, go);
-    var foot = el("div", "cm-row");
-    foot.append(del);
-    box.append(who, area, row, err, foot);
+    function sync() {
+      count.textContent = area.value ? area.value.length + " / 500" : "";
+      go.disabled = !area.value.trim();
+      area.style.height = "auto";
+      if (area.value) area.style.height = area.scrollHeight + "px";
+    }
+    area.addEventListener("input", sync);
+    var foot = el("div", "cm-foot");
+    foot.append(count, go);
+    var col = el("div");
+    col.append(el("b", "", user.login), area, err, foot);
+    box.append(avatar(user.login), col);
     box.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (go.disabled) return;
       go.disabled = true; err.textContent = "";
       api("/posts", "POST", { text: area.value })
         .then(function (d) {
-          area.value = ""; count.textContent = "0 / 500";
+          area.value = ""; sync();
           var empty = feed.querySelector(".cm-empty");
           if (empty) empty.remove();
           feed.prepend(postNode(d.post));
@@ -131,9 +206,29 @@
     return box;
   }
 
+  /* ---------- окно аккаунта (значок в шапке) ---------- */
+  function openAccount() {
+    if (!user) { openAuth("login"); return; }
+    var d = dialog();
+    var err = el("p", "cm-err");
+    var out = button("btn cm-out", t("Выйти"), function () {
+      api("/logout", "POST").catch(function () {});
+      forget(); d.close(); drawTop(); load();
+    });
+    var del = button("cm-danger", t("Удалить аккаунт"), function () {
+      if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = t("Нажмите ещё раз: аккаунт и посты удалятся"); return; }
+      api("/me", "DELETE").then(function () { forget(); d.close(); drawTop(); load(); }).catch(function (x) { err.textContent = message(x.code); });
+    });
+    var menu = el("div", "cm-menu");
+    menu.append(out, del, err);
+    fill(d, [avatar(user.login, "cm-big"), el("h2", "", "@" + user.login), menu]);
+    if (!d.open) d.showModal();
+    out.focus();
+  }
+
   function drawTop() {
     top.textContent = "";
-    top.append(user ? composer() : authForm());
+    top.append(user ? composer() : guestRow());
   }
 
   /* ---------- лента ---------- */
@@ -145,23 +240,16 @@
     if (lang === "kk") return n + " " + { minute: "мин", hour: "сағ", day: "күн" }[u[1]] + " бұрын"; // не все браузеры знают kk
     return new Intl.RelativeTimeFormat(lang, { style: "short" }).format(-n, u[1]);
   }
-  function color(name) {
-    var h = 0;
-    for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
-    return "hsl(" + h + " 55% 48%)";
-  }
   function needLogin() {
     if (user) return false;
-    top.scrollIntoView({ block: "center" });
-    var i = top.querySelector("input");
-    if (i) i.focus({ preventScroll: true });
+    openAuth("login");
     return true;
   }
 
   function postNode(p, isReply) {
     var n = el("article", "cm-post");
     var ava = el("span", "cm-ava", p.login.charAt(0));
-    ava.style.background = color(p.login);
+    ava.style.background = window.userColor(p.login);
     ava.setAttribute("aria-hidden", "true");
     var body = el("div");
     var head = el("div", "cm-head");
@@ -242,6 +330,13 @@
     });
   }
 
+  var acc = document.querySelector(".acc");
+  if (acc) acc.addEventListener("click", function (e) { e.preventDefault(); openAccount(); });
+
   drawTop();
   load();
+  if (location.hash === "#account") {
+    history.replaceState(null, "", location.pathname + location.search);
+    openAccount();
+  }
 })();
