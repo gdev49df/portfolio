@@ -1414,3 +1414,10 @@ html[data-theme="dark"] .cm-navrow { border-bottom: 1px solid var(--line); }
 .cover { border: 1px solid #7c5ce0 !important; }
 .sc-card:hover .cover, .sc-card:focus-visible .cover, .sc-pic:hover .cover, .work:hover .cover, .cover.tilting { border-color: #a78bfa !important; }
 .sheet .cover { border-width: 0 0 1px !important; }
+
+/* единый логотип на всех страницах */
+.hdr .logo { font: 700 22px/1 var(--display); letter-spacing: -.04em; }
+.hdr .logo i { color: #8b5cf6; }
+html[data-theme="light"] .hdr .logo i { color: #6d3fe0; }
+.hdr .logo:hover, html[data-theme] .hdr .logo:hover i { color: #8b5cf6; }
+html[data-theme="light"] .hdr .logo:hover i { color: #6d3fe0; }
