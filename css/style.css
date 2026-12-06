@@ -1193,9 +1193,11 @@ h1, h2, h3 { text-wrap: balance; }
 .theme-btn svg { grid-area: 1 / 1; width: 20px; height: 20px; transition: opacity .35s, transform .5s cubic-bezier(.2,.9,.25,1.2); }
 .theme-btn .sun, html[data-theme="dark"] .theme-btn .moon { opacity: 0; transform: rotate(-90deg) scale(.4); }
 html[data-theme="dark"] .theme-btn .sun { opacity: 1; transform: none; }
-.hnav + .theme-btn { margin-left: 0; }
-.hdr .theme-btn + .acc, .hdr .acc + .lang { margin-left: -14px; }
-@media (max-width: 1180px) { .hdr .logo { margin-right: auto; } .hnav + .theme-btn { margin-left: 0; } }
+.theme-btn { margin-left: 0; }
+.hdr .acc { margin-left: auto; }
+.hnav + .acc { margin-left: 0; }
+.hdr .acc + .lang, .hdr .lang + .theme-btn { margin-left: -14px; }
+@media (max-width: 1180px) { .hdr .logo { margin-right: auto; } .hnav + .acc { margin-left: 0; } }
 html.theming, html.theming *, html.theming *::before, html.theming *::after { transition: background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease, box-shadow .5s ease !important; transition-delay: 0s !important; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .55s; animation-timing-function: ease; }
 
