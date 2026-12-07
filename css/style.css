@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap");
 /* gDev portfolio */
 :root {
@@ -1423,3 +1424,6 @@ html[data-theme] .logo, html[data-theme] .ftr-mark { font: 700 22px/1 var(--disp
 html[data-theme] .logo i, html[data-theme] .ftr-mark i, html[data-theme] .intro i, html[data-theme] .logo:hover i { font-style: normal; color: #8b5cf6; }
 html[data-theme] .logo:hover { color: var(--text); }
 html[data-theme] .intro span { font-weight: 700; letter-spacing: -.05em; }
+
+/* логотип в шапке: Unbounded */
+html[data-theme] .hdr .logo { font-family: "Unbounded", "Onest", system-ui, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -.03em; }
