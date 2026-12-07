@@ -1,6 +1,7 @@
 // Cloudflare Worker для постов в комьюнити gDev.
 // Нужна привязка базы D1 с именем DB. Таблицы создаются сами.
 // Для фото и видео нужна ещё привязка KV с именем MEDIA (без неё посты только текстовые).
+// Для админки мероприятий (страница /admin): секрет ADMIN_PASSWORD, пароль входа.
 // Необязательно: переменная ADMIN_LOGIN (этот пользователь может удалять любые посты).
 // Сначала зарегистрируйте этот логин на сайте, потом добавляйте переменную.
 const ORIGINS = ["https://gdev.uk", "https://site.gdev.uk"];
@@ -23,6 +24,7 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, post_id INTEGER NOT NULL, type TEXT NOT NULL, size INTEGER NOT NULL)",
   "CREATE INDEX IF NOT EXISTS media_post ON media (post_id)",
   "CREATE TABLE IF NOT EXISTS profiles (user_id INTEGER PRIMARY KEY, name TEXT NOT NULL, bio TEXT NOT NULL, link TEXT NOT NULL, avatar TEXT, updated INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, time TEXT NOT NULL, place TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL, created INTEGER NOT NULL)",
   "CREATE TABLE IF NOT EXISTS saves (post_id INTEGER NOT NULL, user_id INTEGER NOT NULL, PRIMARY KEY (post_id, user_id))",
 ];
 let ready = false;
@@ -150,6 +152,33 @@ async function serveAvatar(env, login) {
   return new Response(data, { headers: { "content-type": "image/jpeg", "x-content-type-options": "nosniff", "cache-control": "public, max-age=86400" } });
 }
 
+
+// вход в админку по паролю из секрета ADMIN_PASSWORD; токен подписан этим же паролем и живёт 12 часов
+const ADMIN_MS = 12 * 3600 * 1000;
+async function hmac(key, text) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, enc.encode(text)));
+}
+async function adminToken(env) {
+  const exp = Date.now() + ADMIN_MS;
+  return `a.${exp}.${await hmac(env.ADMIN_PASSWORD, "admin:" + exp)}`;
+}
+async function isAdminToken(env, token) {
+  const m = /^a\.(\d+)\.([0-9a-f]{64})$/.exec(token || "");
+  if (!m || !env.ADMIN_PASSWORD || Number(m[1]) < Date.now()) return false;
+  return (await sha(m[2])) === (await sha(await hmac(env.ADMIN_PASSWORD, "admin:" + m[1])));
+}
+function cleanEvent(d) {
+  const title = String(d.title || "").trim().slice(0, 120);
+  const date = String(d.date || "").trim();
+  const time = String(d.time || "").trim();
+  const place = String(d.place || "").trim().slice(0, 120);
+  if (!title) throw new Fail(400, "title");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) throw new Fail(400, "date");
+  if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new Fail(400, "time");
+  return { title, date, time, place, url: cleanLink(d.url) };
+}
+
 async function profile(db, login) {
   const r = await db.prepare(`SELECT u.login, p.name, p.bio, p.link, p.updated, p.avatar IS NOT NULL AS has,
     (SELECT COUNT(*) FROM posts x WHERE x.user_id = u.id AND x.parent IS NULL) AS posts
@@ -195,6 +224,31 @@ async function route(request, env) {
   const mine = me ? me.id : 0;
   // иначе после переименования или удаления админа кто угодно мог бы взять его логин
   const reserved = (login) => !!env.ADMIN_LOGIN && login === env.ADMIN_LOGIN.toLowerCase();
+
+  if (method === "GET" && path === "/events") {
+    const { results } = await db.prepare("SELECT id, date, time, place, title, url FROM events ORDER BY date, time").all();
+    return { events: results };
+  }
+  if (method === "POST" && path === "/admin/login") {
+    if (!env.ADMIN_PASSWORD) throw new Fail(503, "noadmin");
+    await limit(db, "adm:" + ip, 5, 900000);
+    const d = await body(request);
+    const same = (await sha("pw:" + String(d.password || ""))) === (await sha("pw:" + env.ADMIN_PASSWORD));
+    if (!same) throw new Fail(401, "password");
+    return { token: await adminToken(env) };
+  }
+  if (path === "/admin/events" || /^\/admin\/events\/\d+$/.test(path)) {
+    if (!(await isAdminToken(env, token))) throw new Fail(401, "auth");
+    if (method === "POST" && path === "/admin/events") {
+      const e = cleanEvent(await body(request));
+      const r = await db.prepare("INSERT INTO events (date, time, place, title, url, created) VALUES (?, ?, ?, ?, ?, ?)").bind(e.date, e.time, e.place, e.title, e.url, Date.now()).run();
+      return { ok: true, id: r.meta.last_row_id };
+    }
+    if (method === "DELETE") {
+      await db.prepare("DELETE FROM events WHERE id = ?").bind(Number(path.split("/").pop())).run();
+      return { ok: true };
+    }
+  }
 
   if (method === "POST" && (path === "/register" || path === "/login")) {
     const d = await body(request);
