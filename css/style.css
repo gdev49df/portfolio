@@ -1458,5 +1458,5 @@ html[data-theme] .mn-back { width: 32px; height: 32px; display: grid; place-item
 .mn-card a:last-child { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .mn-sub, .mn-card { transition: none; } }
 html[data-theme] .mnav .mn-grp.on, html[data-theme] .mnav .mn-grp:hover { color: var(--accent); }
-/* надпись «Услуги» на фоне: Unbounded */
-html[data-theme] [data-bg="Услуги"]::before { font-family: "Unbounded", "Onest", system-ui, sans-serif; font-weight: 500; font-size: clamp(36px, 7vw, 120px); letter-spacing: -.03em; }
+/* большие слова на фоне: Unbounded */
+html[data-theme] [data-bg]::before { font-family: "Unbounded", "Onest", system-ui, sans-serif; font-weight: 500; font-size: clamp(36px, 7vw, 120px); letter-spacing: -.03em; }
