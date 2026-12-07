@@ -19,3 +19,4 @@ html[data-theme] .ad-del:hover { color: #f87171; border-color: #f87171; }
 .ad-empty { color: var(--muted); }
 @media (max-width: 480px) { .ad-row { grid-template-columns: 1fr; } }
 .ad-box[hidden], #ad-app[hidden] { display: none; }
+html.ad-page .ftr-top { display: none; }
