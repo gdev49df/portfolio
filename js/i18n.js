@@ -4,6 +4,15 @@
   "use strict";
 
   var T = {
+    "Научу делать сайты и боты с Claude": ["Claude көмегімен сайттар мен боттар жасауды үйретемін", "I'll teach you to build sites and bots with Claude"],
+    "Индивидуальный курс: за 10 уроков ты сам собираешь сайт и Telegram-бота для бизнеса.": ["Жеке курс: 10 сабақта бизнеске арналған сайт пен Telegram-ботты өзің жинайсың.", "A one-on-one course: in 10 lessons you build a website and a Telegram bot for a business yourself."],
+    "Пройти тест уровня": ["Деңгей тестінен өту", "Take the level test"],
+    "Код пишет Claude, ты ставишь задачи и проверяешь результат. Я рядом на каждом уроке.": ["Кодты Claude жазады, сен тапсырма қойып, нәтижені тексересің. Мен әр сабақта қасыңдамын.", "Claude writes the code, you set the tasks and check the result. I'm with you in every lesson."],
+    "10 индивидуальных уроков по 60 минут": ["60 минуттық 10 жеке сабақ", "10 one-on-one lessons of 60 minutes"],
+    "Всё делаем на уроке вместе, без домашних заданий": ["Бәрін сабақта бірге жасаймыз, үй тапсырмасыз", "We do everything together in the lesson, no homework"],
+    "Конспект и готовые запросы для Claude на каждый урок": ["Әр сабаққа конспект және Claude-қа дайын сұраныстар", "Notes and ready prompts for Claude for every lesson"],
+    "За весь курс из 10 уроков": ["10 сабақтан тұратын бүкіл курс үшін", "For the whole course of 10 lessons"],
+    "Подробнее о курсе": ["Курс туралы толығырақ", "More about the course"],
     "Это вы?": ["Бұл сіз бе?", "Is this you?"],
     "Мы заметили вход с нового IP-адреса.": ["Жаңа IP-мекенжайынан кіру байқалды.", "We noticed a sign-in from a new IP address."],
     "Устройство": ["Құрылғы", "Device"],
