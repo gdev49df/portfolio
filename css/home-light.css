@@ -19,7 +19,6 @@ html[data-theme="light"] .orb.o3 { background: radial-gradient(circle, #6d3fe0, 
 html[data-theme="light"] .veil { background: rgba(255,255,255,.6); }
 html[data-theme="light"] .hdr { border-bottom: 1px solid transparent; }
 html[data-theme="light"] .hdr.scrolled { background: rgba(255,255,255,.62); border-color: var(--line); }
-html[data-theme="light"] .logo i { color: var(--accent); }
 html[data-theme="light"] .logo:hover { color: var(--accent); }
 html[data-theme="light"] .clock { color: #5d6272; }
 html[data-theme="light"] .clock b { color: #666052; }
@@ -242,7 +241,6 @@ html[data-theme="light"] .prin-row::before { background: var(--accent); }
 html[data-theme="light"] .prin-row:hover p { color: var(--text); }
 html[data-theme="light"] .ftr-top { border-bottom: 1px solid var(--line); }
 html[data-theme="light"] .ftr-mark { color: var(--text); }
-html[data-theme="light"] .ftr-mark i { color: var(--accent); }
 html[data-theme="light"] .ftr-brand p { color: var(--muted); }
 html[data-theme="light"] .ftr-col h4 { color: var(--muted); }
 html[data-theme="light"] .ftr-col a { color: var(--text); background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat; }
@@ -359,3 +357,9 @@ html[data-theme="light"] .hdr .lang .lang-btn { color: var(--text); }
 html[data-theme="light"] .hdr .lang .drop-list button { border-radius: 8px; color: var(--text); }
 html[data-theme="light"] .hdr .lang .drop-list button[aria-pressed="true"] { color: var(--accent); }
 html[data-theme="light"] .hdr .lang .drop-list button:hover { background: rgba(23,24,28,.07); }
+
+/* единый дизайн: кнопки как на остальных страницах */
+html[data-theme="light"] .btn, html[data-theme="light"] .btn.light { background: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 8px; }
+html[data-theme="light"] .btn:hover, html[data-theme="light"] .btn.light:hover { background: var(--accent2); box-shadow: none; transform: none; }
+html[data-theme="light"] .btn.ghost { background: #fff; color: var(--text); border-color: var(--line2); }
+html[data-theme="light"] .btn.ghost:hover { color: var(--accent); border-color: var(--accent); }

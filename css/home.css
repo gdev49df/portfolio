@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Unbounded:wght@400;500;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap");
 /* gDev portfolio */
 :root {
   --bg: #020203;
@@ -1116,7 +1116,33 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
 
 /* единый логотип на всех страницах */
 .hdr .logo { font: 700 22px/1 var(--display); letter-spacing: -.04em; }
-.hdr .logo i { color: #8b5cf6; }
-html[data-theme="light"] .hdr .logo i { color: #6d3fe0; }
-.hdr .logo:hover, html[data-theme] .hdr .logo:hover i { color: #8b5cf6; }
-html[data-theme="light"] .hdr .logo:hover i { color: #6d3fe0; }
+
+/* единый логотип gDev: везде (шапка, подвал, заставка, меню) */
+html[data-theme] .logo, html[data-theme] .ftr-mark { font: 700 22px/1 var(--display); letter-spacing: -.04em; color: var(--text); }
+html[data-theme] .logo i, html[data-theme] .ftr-mark i, html[data-theme] .intro i, html[data-theme] .logo:hover i { font-style: normal; color: #8b5cf6; }
+html[data-theme] .logo:hover { color: var(--text); }
+html[data-theme] .intro span { font-weight: 700; letter-spacing: -.05em; }
+
+/* единый дизайн: те же цвета, шрифт и размеры, что на остальных страницах */
+:root { color-scheme: dark; --bg: #0b0c10; --bg2: #121318; --card: #15161b; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.18); --text: #eef0f4; --muted: #9aa0ab; --accent: #8b5cf6; --accent2: #7c4ae8; --display: "Onest", system-ui, sans-serif; --wrap: 1180px; --r: 14px; --slow: .55s; }
+
+/* единый дизайн: шапка и кнопки как на остальных страницах */
+/* шапка */
+.hdr, .hdr.scrolled { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); padding-block: 14px; gap: 20px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.logo { font-weight: 700; font-size: 22px; }
+.hdr .logo { margin-right: 0; }
+.hnav { display: flex; gap: 4px; margin: 0 auto; }
+.hnav a { padding: 8px 12px; border-radius: 8px; font-size: 15px; transition: background .3s, color .3s; }
+.hnav a:hover { background: #f0f1f4; }
+.hnav a[aria-current="page"] { color: var(--accent); background: rgba(109,63,224,.08); }
+.menu-btn { display: none; }
+.mnav { background: rgba(255,255,255,.97); }
+.mnav .soc a { background: #fff; }
+@media (max-width: 1040px) { .hnav { display: none; } .hdr .logo { margin-right: auto; } .menu-btn { display: inline-flex; } }
+
+/* кнопки */
+.btn, .btn.light { background: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 8px; }
+.btn:hover, .btn.light:hover { background: var(--accent2); color: #fff; box-shadow: none; transform: none; }
+.btn.ghost { background: #fff; color: var(--text); border-color: var(--line2); }
+.btn.ghost:hover { background: #fff; color: var(--accent); border-color: var(--accent); }
+.btn.sm { padding: 11px 18px; font-size: 14px; }
