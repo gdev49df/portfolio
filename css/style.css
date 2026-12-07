@@ -1430,3 +1430,11 @@ html[data-theme] .hdr .logo { font-family: "Unbounded", "Onest", system-ui, sans
 
 html[data-theme] .cm-fake { color: var(--muted); }
 html[data-theme] .cm-fake.has { color: var(--text); }
+
+/* окно публикации: меньше промежутков */
+.cm-write { padding: 14px 18px 0; gap: 10px; }
+.cm .cm-write textarea { min-height: 26px; height: auto; line-height: 1.45; }
+.cm-write > div { display: flex; flex-direction: column; gap: 0; }
+.cm-previews { margin: 4px 0 0; }
+.cm-attach { width: 34px; height: 34px; margin-top: 2px; }
+.cm-dlg-foot { padding: 0 18px 12px; margin-top: -4px; }

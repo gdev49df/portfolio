@@ -251,7 +251,7 @@
     var files = [], busy = false, done = false;
 
     var area = el("textarea");
-    area.maxLength = 500; area.rows = 2; area.placeholder = t("Что нового?"); area.setAttribute("aria-label", t("Что нового?"));
+    area.maxLength = 500; area.rows = 1; area.placeholder = t("Что нового?"); area.setAttribute("aria-label", t("Что нового?"));
     area.value = readDraft();
     var previews = el("div", "cm-previews"), count = el("span", "cm-muted"), err = el("p", "cm-err");
     err.setAttribute("role", "alert");
