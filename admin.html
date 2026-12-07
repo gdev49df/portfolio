@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/dark.css">
 <link rel="stylesheet" href="/css/admin.css">
-<script>document.documentElement.className += " js ad-page";var th;try{th=localStorage.getItem("gws-theme")}catch(e){}document.documentElement.setAttribute("data-theme",th==="dark"||th==="light"?th:"dark");</script>
+<script>document.documentElement.className += " js mng-page";var th;try{th=localStorage.getItem("gws-theme")}catch(e){}document.documentElement.setAttribute("data-theme",th==="dark"||th==="light"?th:"dark");</script>
 </head>
 <body data-page="admin">
 <div id="site-header"></div>
@@ -23,31 +23,31 @@
   </div>
   <section>
     <div class="wrap narrow">
-      <form class="ad-box" id="ad-login" autocomplete="off">
-        <label for="ad-pass">Пароль</label>
-        <input id="ad-pass" type="password" autocomplete="current-password" required>
-        <p class="ad-err" id="ad-login-err" role="alert"></p>
+      <form class="mng-box" id="mng-login" autocomplete="off">
+        <label for="mng-pass">Пароль</label>
+        <input id="mng-pass" type="password" autocomplete="current-password" required>
+        <p class="mng-err" id="mng-login-err" role="alert"></p>
         <button class="btn" type="submit">Войти</button>
       </form>
 
-      <div id="ad-app" hidden>
-        <form class="ad-box" id="ad-form">
+      <div id="mng-app" hidden>
+        <form class="mng-box" id="mng-form">
           <h2>Новое мероприятие</h2>
-          <label for="ad-title">Название</label>
-          <input id="ad-title" maxlength="120" required>
-          <div class="ad-row">
-            <div><label for="ad-date">Дата</label><input id="ad-date" type="date" required></div>
-            <div><label for="ad-time">Время</label><input id="ad-time" type="time"></div>
+          <label for="mng-title">Название</label>
+          <input id="mng-title" maxlength="120" required>
+          <div class="mng-row">
+            <div><label for="mng-date">Дата</label><input id="mng-date" type="date" required></div>
+            <div><label for="mng-time">Время</label><input id="mng-time" type="time"></div>
           </div>
-          <label for="ad-place">Место</label>
-          <input id="ad-place" maxlength="120">
-          <label for="ad-url">Ссылка</label>
-          <input id="ad-url" inputmode="url" placeholder="t.me/…">
-          <p class="ad-err" id="ad-err" role="alert"></p>
+          <label for="mng-place">Место</label>
+          <input id="mng-place" maxlength="120">
+          <label for="mng-url">Ссылка</label>
+          <input id="mng-url" inputmode="url" placeholder="t.me/…">
+          <p class="mng-err" id="mng-err" role="alert"></p>
           <button class="btn" type="submit">Добавить</button>
         </form>
-        <div class="ad-head"><h2>Все мероприятия</h2><button type="button" class="ad-out" id="ad-out">Выйти</button></div>
-        <div id="ad-list"></div>
+        <div class="mng-head"><h2>Все мероприятия</h2><button type="button" class="mng-out" id="mng-out">Выйти</button></div>
+        <div id="mng-list"></div>
       </div>
     </div>
   </section>
