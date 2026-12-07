@@ -7,11 +7,12 @@
 .ct-q { font-size: clamp(22px, 3.2vw, 34px); letter-spacing: -.02em; margin-bottom: 22px; }
 .ct-lead { color: var(--muted); font-size: 17px; line-height: 1.6; margin-bottom: 22px; }
 .ct-opts { display: grid; gap: 12px; }
-.ct-opt { display: flex; gap: 14px; align-items: center; text-align: left; width: 100%; padding: 18px 20px; background: var(--card); border: 1px solid var(--line2); border-radius: 14px; color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s, transform .2s; }
-.ct-opt:hover { border-color: var(--accent); transform: translateY(-2px); }
-.ct-opt b { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 8px; font-size: 13px; color: var(--accent); }
-.ct-skip { margin-top: 18px; background: none; border: 0; padding: 4px 0; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; border-bottom: 1px dashed var(--line2); }
-.ct-skip:hover { color: var(--text); }
+.ct-opt { display: flex; gap: 14px; align-items: center; text-align: left; width: 100%; padding: 18px 20px; background: rgba(128,128,150,.12); border: 1px solid rgba(128,128,150,.38); border-radius: 14px; color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.ct-opt:hover { border-color: var(--accent); background: rgba(124,92,224,.16); transform: translateY(-2px); }
+.ct-opt:active { transform: translateY(0); }
+.ct-opt b { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(128,128,150,.45); border-radius: 8px; font-size: 13px; color: var(--accent); }
+.ct-skip { margin-top: 18px; padding: 12px 22px; background: rgba(128,128,150,.12); border: 1px solid rgba(128,128,150,.38); border-radius: 12px; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.ct-skip:hover { background: rgba(229,72,77,.16); border-color: #e5484d; color: #e5484d; }
 .ct-num { font: 300 96px/1 var(--display, inherit); color: var(--accent); margin-bottom: 8px; }
 .ct-list { margin: 0 0 26px 20px; color: var(--muted); line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) { .ct-in { animation: none; } }
