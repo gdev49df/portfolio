@@ -16,3 +16,5 @@ html[data-theme] .ct-skip:hover { background: rgba(229,72,77,.16); border-color:
 .ct-num { font: 300 96px/1 var(--display, inherit); color: var(--accent); margin-bottom: 8px; }
 .ct-list { margin: 0 0 26px 20px; color: var(--muted); line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) { .ct-in { animation: none; } }
+.ct-head { font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; margin: 0 0 14px; color: var(--text); }
+.ct-q { font-size: clamp(18px, 2.4vw, 24px); color: var(--muted); }

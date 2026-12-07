@@ -185,7 +185,7 @@
     opts = shuffle(q.options.map(function (t, i) { return { t: t, ok: i === 0 }; }));
     root.innerHTML =
       '<div class="ct-bar"><i style="width:' + (current / QUESTIONS.length * 100) + '%"></i></div>' +
-      '<p class="ct-count">Вопрос ' + (current + 1) + ' из ' + QUESTIONS.length + "</p>" +
+      '<h2 class="ct-head">Тест на уровень</h2><p class="ct-count">Вопрос ' + (current + 1) + ' из ' + QUESTIONS.length + "</p>" +
       '<h2 class="ct-q">' + esc(q.text) + "</h2>" +
       '<div class="ct-opts">' + opts.map(function (o, i) { return '<button class="ct-opt" data-i="' + i + '"><b>' + (i + 1) + "</b><span>" + esc(o.t) + "</span></button>"; }).join("") + "</div>" +
       '<button class="ct-skip" data-i="-1">Не знаю</button>';
@@ -204,7 +204,8 @@
     var fast = !missed.length;
     root.innerHTML =
       '<div class="ct-bar"><i style="width:100%"></i></div>' +
-      '<p class="ct-count">Результат: ' + (QUESTIONS.length - missed.length) + " из " + QUESTIONS.length + "</p>" +
+      '<h2 class="ct-head">Твой результат</h2>' +
+      '<p class="ct-count">Верных ответов: ' + (QUESTIONS.length - missed.length) + " из " + QUESTIONS.length + "</p>" +
       '<div class="ct-num">' + from + "</div>" +
       '<h2 class="ct-q">Начинай с урока ' + from + (fast ? " в быстром темпе" : "") + "</h2>" +
       '<p class="ct-lead">' + esc(LESSONS[from]) + (fast ? ". Ты отвечаешь уверенно, поэтому можно пройти первые уроки быстро." : ". Предыдущие темы можно пройти бегло: они тебе уже знакомы.") + "</p>" +
@@ -215,7 +216,7 @@
   }
 
   function intro() {
-    root.innerHTML = '<p class="ct-lead">15 коротких вопросов по темам курса. Выбери один из трёх ответов; если не знаешь, нажми «Не знаю». В конце увидишь, с какого урока начинать.</p><button class="btn light" id="ctStart">Начать тест</button>';
+    root.innerHTML = '<h2 class="ct-head">Определим, с чего начать</h2><p class="ct-lead">15 коротких вопросов по темам курса. Выбери один из трёх ответов; если не знаешь, нажми «Не знаю». В конце увидишь, с какого урока начинать.</p><button class="btn light" id="ctStart">Начать тест</button>';
     root.className = "ct ct-in";
     document.getElementById("ctStart").addEventListener("click", start);
   }
