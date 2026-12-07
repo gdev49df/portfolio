@@ -39,8 +39,18 @@
   function buildLayout() {
     var hdr = document.getElementById("site-header");
     if (hdr) {
-      var items = NAV.filter(function (n) { return n[0] !== "contacts"; }).reduce(function (a, n) { return a.concat(n[3] || [n]); }, []).concat([["quiz", "/quiz", t("Обсудить проект")]]);
-      var mlinks = items.map(function (n, i) {
+      var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+      var mnavItems = NAV.filter(function (n) { return n[0] !== "contacts"; }).concat([["quiz", "/quiz", t("Обсудить проект")]]);
+      var items = mnavItems;
+      var subs = "";
+      var mlinks = mnavItems.map(function (n, i) {
+        if (n[3]) {
+          var on = n[3].some(function (x) { return x[0] === page; });
+          subs += '<div class="mn-sub" id="mn-sub-' + i + '" aria-hidden="true"><div class="mn-card" role="dialog" aria-label="' + n[2] + '">' +
+            '<div class="mn-top"><button type="button" class="mn-back" aria-label="' + t("Назад") + '">' + CHEV + '</button><span>' + n[2] + '</span></div>' +
+            n[3].map(function (x) { return '<a href="' + x[1] + '"' + (x[0] === page ? ' aria-current="page"' : "") + ">" + x[2] + "</a>"; }).join("") + "</div></div>";
+          return '<button type="button" class="mn-grp' + (on ? " on" : "") + '" data-sub="mn-sub-' + i + '" aria-expanded="false" style="--i:' + i + '">' + n[2] + CHEV + "</button>";
+        }
         return '<a href="' + n[1] + '" style="--i:' + i + '"' + (n[0] === page ? ' aria-current="page"' : "") + ">" + n[2] + "</a>";
       }).join("");
       var cur = (window.I18N && window.I18N.lang) || "ru";
@@ -66,7 +76,7 @@
         '<a class="acc" href="/community#account" aria-label="' + t("Аккаунт") + '"></a>' +
         '<button class="menu-btn" type="button" aria-label="' + t("Открыть меню") + '" aria-expanded="false"><span class="lbl">' + t("Меню") + '</span><span class="lines"><i></i><i></i></span></button>' +
         "</header>" +
-        '<nav class="mnav" aria-label="' + t("Основное меню") + '" aria-hidden="true">' + mlinks +
+        '<nav class="mnav" aria-label="' + t("Основное меню") + '" aria-hidden="true">' + mlinks + subs +
         '<div class="soc">' + soc("tg", items.length) + soc("wa", items.length + 1) + soc("ig", items.length + 2) + soc("mail", items.length + 3) + "</div></nav>";
       hdr.querySelectorAll(".lang button[data-l]").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -115,8 +125,28 @@
       if (m) m.setAttribute("aria-hidden", open ? "false" : "true");
       document.body.style.overflow = open ? "hidden" : "";
     }
-    b.addEventListener("click", function () { set(!document.body.classList.contains("menu-open")); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+    function closeSub() {
+      if (!m) return;
+      m.classList.remove("sub-open");
+      m.querySelectorAll(".mn-sub.on").forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-hidden", "true"); });
+      m.querySelectorAll(".mn-grp").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+    }
+    if (m) {
+      m.querySelectorAll(".mn-grp").forEach(function (g) {
+        g.addEventListener("click", function () {
+          var sub = document.getElementById(g.getAttribute("data-sub"));
+          if (!sub) return;
+          m.classList.add("sub-open"); sub.classList.add("on"); sub.setAttribute("aria-hidden", "false"); g.setAttribute("aria-expanded", "true");
+        });
+      });
+      m.querySelectorAll(".mn-back").forEach(function (x) { x.addEventListener("click", closeSub); });
+      m.querySelectorAll(".mn-sub").forEach(function (x) { x.addEventListener("click", function (e) { if (e.target === x) closeSub(); }); });
+    }
+    b.addEventListener("click", function () { closeSub(); set(!document.body.classList.contains("menu-open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (m && m.classList.contains("sub-open")) closeSub(); else set(false);
+    });
     function onScroll() { if (h) h.classList.toggle("scrolled", window.scrollY > 24); }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
