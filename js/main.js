@@ -29,7 +29,7 @@
     ["home", "/", t("Главная")],
     ["services", "/services", t("Услуги")],
     ["portfolio", "/portfolio", t("Портфолио")],
-    ["community", "/community", t("Комьюнити"), [["community", "/community", t("Комьюнити")], ["news", "/news", t("Новости gDev")], ["events", "/events", t("Мероприятия")]]],
+    ["community", "/community", t("Комьюнити"), [["community", "/community", t("Комьюнити")], ["news", "/news", t("Новости gDev")], ["events", "/events", t("Мероприятия")], ["course-test", "/course-test", t("Тест курса")]]],
     ["ai", "/ai", t("AI-агент")],
     ["about", "/about", t("Обо мне")],
     ["contacts", "/contacts", t("Контакты")]
