@@ -1185,3 +1185,5 @@ html[data-theme] .mnav .mn-grp.on, html[data-theme] .mnav .mn-grp:hover { color:
 @media (max-width: 800px) { .hc { grid-template-columns: minmax(0, 1fr); } .hc-buy { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--line); } .hc-buy .btn { align-self: stretch; text-align: center; } }
 /* большие слова на фоне: Unbounded */
 html[data-theme] [data-bg]::before { font-family: "Unbounded", "Onest", system-ui, sans-serif; font-weight: 500; font-size: clamp(36px, 7vw, 120px); letter-spacing: -.03em; }
+/* заставка: логотип тем же шрифтом, что в шапке */
+html[data-theme] .intro span { font-family: "Unbounded", "Onest", system-ui, sans-serif; font-weight: 700; letter-spacing: -.03em; }

@@ -1460,3 +1460,5 @@ html[data-theme] .mn-back { width: 32px; height: 32px; display: grid; place-item
 html[data-theme] .mnav .mn-grp.on, html[data-theme] .mnav .mn-grp:hover { color: var(--accent); }
 /* большие слова на фоне: Unbounded */
 html[data-theme] [data-bg]::before { font-family: "Unbounded", "Onest", system-ui, sans-serif; font-weight: 500; font-size: clamp(36px, 7vw, 120px); letter-spacing: -.03em; }
+/* заставка: логотип тем же шрифтом, что в шапке */
+html[data-theme] .intro span { font-family: "Unbounded", "Onest", system-ui, sans-serif; font-weight: 700; letter-spacing: -.03em; }
