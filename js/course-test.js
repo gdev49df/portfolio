@@ -184,19 +184,35 @@
     var q = QUESTIONS[current]; locked = false;
     opts = shuffle(q.options.map(function (t, i) { return { t: t, ok: i === 0 }; }));
     root.innerHTML =
-      '<div class="ct-bar"><i style="width:' + (current / QUESTIONS.length * 100) + '%"></i></div>' +
+      '<div class="ct-bar"><i style="width:' + (Math.max(current - 1, 0) / QUESTIONS.length * 100) + '%"></i></div>' +
       '<h2 class="ct-head">Тест на уровень</h2><p class="ct-count">Вопрос ' + (current + 1) + ' из ' + QUESTIONS.length + "</p>" +
       '<h2 class="ct-q">' + esc(q.text) + "</h2>" +
       '<div class="ct-opts">' + opts.map(function (o, i) { return '<button class="ct-opt" data-i="' + i + '"><b>' + (i + 1) + "</b><span>" + esc(o.t) + "</span></button>"; }).join("") + "</div>" +
       '<button class="ct-skip" data-i="-1">Не знаю</button>';
     root.className = "ct ct-in";
+    grow(current / QUESTIONS.length * 100);
   }
 
   function answer(i) {
     if (locked) return; locked = true;
-    if (i < 0 || !opts[i].ok) missed.push(current);
+    var ok = i >= 0 && opts[i].ok;
+    if (!ok) missed.push(current);
+    var btns = root.querySelectorAll(".ct-opt");
+    if (i >= 0 && btns[i]) btns[i].classList.add("picked");
+    root.classList.add("ct-out");
     current++;
-    if (current < QUESTIONS.length) question(); else finish();
+    setTimeout(function () { if (current < QUESTIONS.length) question(); else finish(); }, 260);
+  }
+
+  function grow(to) {
+    var bar = root.querySelector(".ct-bar i");
+    if (bar) { void bar.offsetWidth; requestAnimationFrame(function () { bar.style.width = to + "%"; }); }
+  }
+  function countUp(el, to) {
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var t0 = null;
+    function tick(t) { if (t0 === null) t0 = t; var p = Math.min((t - t0) / 700, 1); el.textContent = Math.max(1, Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); }
+    el.textContent = "1"; requestAnimationFrame(tick);
   }
 
   function finish() {
@@ -211,7 +227,9 @@
       '<p class="ct-lead">' + esc(LESSONS[from]) + (fast ? ". Ты отвечаешь уверенно, поэтому можно пройти первые уроки быстро." : ". Предыдущие темы можно пройти бегло: они тебе уже знакомы.") + "</p>" +
       (missed.length ? '<p class="ct-lead">Стоит повторить:</p><ul class="ct-list">' + missed.map(function (m) { return "<li>" + esc(QUESTIONS[m].topic) + "</li>"; }).join("") + "</ul>" : "") +
       '<button class="btn ghost" id="ctAgain">Пройти заново</button>';
-    root.className = "ct ct-in";
+    root.className = "ct ct-in ct-done";
+    grow(100);
+    countUp(document.querySelector(".ct-num"), from);
     document.getElementById("ctAgain").addEventListener("click", intro);
   }
 

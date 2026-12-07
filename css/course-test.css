@@ -1,6 +1,14 @@
 .ct { max-width: 760px; padding-bottom: 80px; }
-.ct-in { animation: ctIn .6s ease both; }
-@keyframes ctIn { from { opacity: 0; filter: blur(8px); transform: translateY(8px); } to { opacity: 1; filter: none; transform: none; } }
+.ct-in { animation: ctIn .55s cubic-bezier(.22,.61,.36,1) backwards; }
+@keyframes ctIn { from { opacity: 0; filter: blur(8px); transform: translateX(28px); } to { opacity: 1; filter: none; transform: none; } }
+.ct-out { transition: opacity .24s, transform .24s; opacity: 0; transform: translateX(-24px); pointer-events: none; }
+.ct-in .ct-opt, .ct-in .ct-skip { animation: ctPop .5s cubic-bezier(.22,.61,.36,1) backwards; }
+.ct-in .ct-opt:nth-child(1) { animation-delay: .12s; } .ct-in .ct-opt:nth-child(2) { animation-delay: .2s; } .ct-in .ct-opt:nth-child(3) { animation-delay: .28s; } .ct-in .ct-skip { animation-delay: .38s; }
+@keyframes ctPop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+html[data-theme] .ct-opt.picked { border-color: var(--accent); background: rgba(124,92,224,.3); transform: scale(.985); }
+.ct-done > * { animation: ctPop .6s cubic-bezier(.22,.61,.36,1) backwards; }
+.ct-done > :nth-child(3) { animation-delay: .1s; } .ct-done > :nth-child(4) { animation-delay: .18s; } .ct-done > :nth-child(5) { animation-delay: .5s; } .ct-done > :nth-child(n+6) { animation-delay: .62s; }
+.ct-num { display: inline-block; }
 .ct-bar { height: 3px; background: var(--line); border-radius: 3px; margin-bottom: 22px; overflow: hidden; }
 .ct-bar i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
 .ct-count { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
@@ -15,6 +23,6 @@ html[data-theme] .ct-skip { margin-top: 18px; padding: 12px 22px; background: rg
 html[data-theme] .ct-skip:hover { background: rgba(229,72,77,.16); border-color: #e5484d; color: #e5484d; }
 .ct-num { font: 300 96px/1 var(--display, inherit); color: var(--accent); margin-bottom: 8px; }
 .ct-list { margin: 0 0 26px 20px; color: var(--muted); line-height: 1.7; }
-@media (prefers-reduced-motion: reduce) { .ct-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ct-in, .ct-in *, .ct-done > * { animation: none !important; } .ct-out { transition: none; } }
 .ct-head { font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; margin: 0 0 14px; color: var(--text); }
 .ct-q { font-size: clamp(18px, 2.4vw, 24px); color: var(--muted); }
