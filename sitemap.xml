@@ -76,11 +76,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://site.gdev.uk/events</loc>
-    <lastmod>2026-12-05</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://site.gdev.uk/ai</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.5</priority>

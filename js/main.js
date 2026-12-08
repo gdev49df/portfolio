@@ -29,7 +29,6 @@
     ["home", "/", t("Главная")],
     ["services", "/services", t("Услуги")],
     ["portfolio", "/portfolio", t("Портфолио")],
-    ["events", "/events", t("Мероприятия")],
     ["courses", "/courses", t("Курсы")],
     ["about", "/about", t("Обо мне")],
     ["contacts", "/contacts", t("Контакты")]
@@ -233,22 +232,6 @@
       n.innerHTML = window.NEWS.map(function (x) {
         return '<article class="box post"><small class="muted">' + day(x.date) + '</small><h3><a href="' + x.url + '">' + t(x.title) + '</a></h3><p class="muted">' + t(x.text) + "</p></article>";
       }).join("");
-    }
-    var ev = document.getElementById("events-list");
-    if (ev) {
-      var base = window.EVENTS || [];
-      var draw = function (list) {
-        var today = new Date().toLocaleDateString("sv-SE");
-        var next = list.filter(function (x) { return x.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || "") < (b.time || "") ? -1 : 1; });
-        ev.innerHTML = next.length ? next.map(function (x) {
-          return '<article class="box post"><small class="muted">' + [day(x.date), x.time, t(x.place)].filter(Boolean).join(" · ") + "</small><h3>" + (x.url ? '<a href="' + x.url + '" target="_blank" rel="noopener">' + t(x.title) + "</a>" : t(x.title)) + "</h3></article>";
-        }).join("") : '<div class="rev-empty"><h3>' + t("Пока нет запланированных мероприятий") + "</h3><p>" + t("Когда появится дата, она будет здесь. Хотите предложить тему — напишите.") + '</p><a class="btn" href="https://t.me/ddwwks" target="_blank" rel="noopener">' + t("Написать в Telegram") + "</a></div>";
-      };
-      draw(base);
-      // мероприятия из админки лежат на сервере сообщества
-      fetch("https://gdev-community.wsmp.workers.dev/events").then(function (r) { return r.json(); }).then(function (d) {
-        if (d && d.events) draw(base.concat(d.events));
-      }).catch(function () {});
     }
   }
 
