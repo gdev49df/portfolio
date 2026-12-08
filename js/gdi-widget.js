@@ -15,7 +15,7 @@
 
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "gdi-btn"; btn.setAttribute("aria-label", t("Чат с gDi")); btn.setAttribute("aria-expanded", "false");
-  btn.innerHTML = BOT + "<span>gDi</span>";
+  btn.innerHTML = BOT + "<span>" + t("Пообщайтесь с gDi") + "</span>";
 
   var win = document.createElement("div");
   win.className = "gdi-win"; win.setAttribute("role", "dialog"); win.setAttribute("aria-label", t("Чат с gDi")); win.hidden = true;
