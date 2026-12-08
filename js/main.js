@@ -474,7 +474,7 @@
       live = document.createElement("div");
       live.className = "demo " + (phone ? "demo-phone" : "demo-laptop");
       live.innerHTML = '<div class="demo-top"><span class="demo-hint">' + t("Это живой сайт: листай и нажимай") + '</span></div>' +
-        '<div class="demo-dev"><div class="demo-fit"><div class="demo-load">' + t("Загрузка…") + '</div><iframe title="' + t(p.title) + '" src="' + p.demo.url + '" loading="eager" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div></div>' + (phone ? "" : '<div class="demo-base"></div>');
+        '<div class="demo-dev"><div class="demo-fit"><div class="demo-load">' + t("Загрузка…") + '</div><iframe title="' + t(p.title) + '" src="' + (p.demo.embed || p.demo.url) + '" loading="eager" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div></div>' + (phone ? "" : '<div class="demo-base"></div>');
       cover.classList.add("demo-on");
       cover.appendChild(live);
       live.querySelector("iframe").addEventListener("load", function () { var l = live && live.querySelector(".demo-load"); if (l) l.remove(); });

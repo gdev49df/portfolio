@@ -63,7 +63,7 @@ window.PROJECTS = [
     id: "tasqly",
     real: true,
     spec: { kb: 411, req: 5 },
-    demo: { url: "https://tasqly.gdev.uk/", device: "laptop" },
+    demo: { url: "https://tasqly.gdev.uk/", embed: "https://tasqly.wsmp.workers.dev/", device: "laptop" },
     img: "img/tasqly.jpg",
     hero: "img/tasqly-case.jpg",
     points: ["Задачи, проекты, заметки, чат и диск в одном месте", "Трекер времени, календарь и ИИ-помощник сбоку", "Строгий монохром с одним лаймовым акцентом"],
