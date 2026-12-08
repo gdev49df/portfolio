@@ -4,6 +4,7 @@
   "use strict";
 
   var T = {
+    "15 вопросов: узнаете, с какого урока начать": ["15 сұрақ: қай сабақтан бастау керегін білесіз", "15 questions: find out which lesson to start from"],
     "Пообщайтесь с gDi": ["gDi-мен сөйлесіңіз", "Chat with gDi"],
     "Код и ИИ": ["Код және ЖИ", "Code and AI"],
     "Публикация": ["Жариялау", "Publishing"],

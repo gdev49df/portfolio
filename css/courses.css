@@ -34,3 +34,6 @@ html body .cl-tools .cl-foot .btn { display: inline-flex; margin: 0; flex: none;
 #test .ct > * { max-width: 760px; }
 #test .ct .ct-head { margin-bottom: 16px; font: 700 clamp(28px, 4vw, 44px)/1.1 var(--display); letter-spacing: -.03em; }
 #test .ct .ct-lead { margin: 0 0 32px; color: var(--muted); font-size: 17px; line-height: 1.6; }
+
+.hero-test { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 28px; }
+.hero-test span { color: var(--muted); font-size: 15px; }
