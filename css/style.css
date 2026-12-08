@@ -1482,3 +1482,6 @@ html[data-theme] .link-card:hover svg { color: var(--accent); transform: transla
 .demo-laptop .demo-base { display: none; }
 .demo-laptop .demo-dev { max-width: none; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: none; overflow: hidden; }
 .demo-laptop .demo-fit { border-radius: 0; }
+.demo-laptop .demo-dev { border-radius: 0; overflow: visible; border: 0; }
+.demo-laptop .demo-fit { border-radius: 0; background: transparent; }
+.demo-laptop .demo-fit iframe { border-radius: 0; }
