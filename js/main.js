@@ -31,7 +31,6 @@
     ["portfolio", "/portfolio", t("Портфолио")],
     ["events", "/events", t("Мероприятия")],
     ["courses", "/courses", t("Курсы")],
-    ["ai", "/ai", t("AI-агент")],
     ["about", "/about", t("Обо мне")],
     ["contacts", "/contacts", t("Контакты")]
   ];
