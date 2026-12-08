@@ -41,3 +41,4 @@ html[data-theme] .gdi-win .chat-hints button { border-radius: 999px; }
 html[data-theme] .gdi-win .chat-form input, html[data-theme] .gdi-win .gdi-x { border-radius: 8px; }
 html[data-theme] .gdi-win .chat-form button { border-radius: 8px; }
 html[data-theme] .gdi-btn { border-radius: 24px; }
+html[data-theme] .gdi-win .msg { padding: 12px 16px; max-width: 86%; line-height: 1.5; }
