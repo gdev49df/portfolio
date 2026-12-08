@@ -16,3 +16,4 @@ ul.cl-card li span { padding-top: 8px; }
 @media (max-width: 960px) { ul.cl-card { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-tools ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) { ul.cl-card { grid-template-columns: minmax(0, 1fr); } .cl-tools ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-tools .btn { width: 100%; justify-content: center; } }
 html body section.cl + section.cl { padding-top: 64px; }
+#test { scroll-margin-top: 80px; }

@@ -19,3 +19,13 @@ html[data-theme] .gdi-x:hover { background: var(--line); color: var(--text); }
 .gdi-win .chat-form { padding: 12px 16px; }
 @media (max-width: 1023px), (hover: none) { .gdi-btn, .gdi-win { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .gdi-win, .gdi-btn { transition: none; } }
+
+/* аккуратнее внутри окна: подсказки переносятся, поле и кнопки не сжимаются */
+html[data-theme] .gdi-win .chat-hints { flex-wrap: wrap; overflow: visible; gap: 8px; padding: 4px 16px 16px; }
+html[data-theme] .gdi-win .chat-hints button { padding: 8px 14px; border: 1px solid var(--line2); border-radius: 999px; background: transparent; color: var(--text); font: 400 13px/1.2 "Onest", system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+html[data-theme] .gdi-win .chat-hints button:hover { color: var(--accent); border-color: var(--accent); }
+html[data-theme] .gdi-win .chat-form { align-items: stretch; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+html[data-theme] .gdi-win .chat-form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 10px; background: transparent; color: var(--text); font: 400 15px "Onest", system-ui, sans-serif; }
+html[data-theme] .gdi-win .chat-form input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,92,246,.18); }
+html[data-theme] .gdi-win .chat-form .btn { flex: none; height: 44px; padding: 0 18px; border-radius: 10px; }
+.gdi-win .msg { max-width: 88%; font-size: 15px; }

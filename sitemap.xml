@@ -31,11 +31,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://site.gdev.uk/course-test</loc>
-    <lastmod>2026-12-07</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://site.gdev.uk/courses</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.5</priority>

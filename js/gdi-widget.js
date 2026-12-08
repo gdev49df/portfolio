@@ -23,7 +23,7 @@
     '<div class="gdi-head"><div><b>gDi</b><p id="chat-mode"></p></div><button type="button" class="gdi-x" aria-label="' + t("Закрыть") + '">' + X + "</button></div>" +
     '<div class="box chat"><div class="chat-log" id="chat-log" role="log" aria-live="polite" data-native-scroll></div>' +
     '<div class="chat-hints" id="chat-hints"></div>' +
-    '<form class="chat-form" id="chat-form"><input id="chat-input" type="text" maxlength="600" autocomplete="off" placeholder="' + t("Спросите про сайт, цену или срок") + '" aria-label="' + t("Сообщение") + '"><button class="btn sm" type="submit">' + t("Отправить") + "</button></form></div>";
+    '<form class="chat-form" id="chat-form"><input id="chat-input" type="text" maxlength="600" autocomplete="off" placeholder="' + t("Задайте вопрос") + '" aria-label="' + t("Сообщение") + '"><button class="btn sm" type="submit">' + t("Отправить") + "</button></form></div>";
   document.body.appendChild(btn);
   document.body.appendChild(win);
 
