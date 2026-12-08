@@ -57,37 +57,54 @@
     requestAnimationFrame(function () { el.classList.add("on"); });
 
     var track = el.querySelector(".ipg-track"), knob = el.querySelector(".ipg-knob"), fill = el.querySelector(".ipg-fill"), label = el.querySelector(".ipg-label");
-    var max = 0, x = 0, drag = false, sx = 0;
+    var max = 0, x = 0, drag = false, sx = 0, target = 0, vel = 0, raf = 0, last = 0, mode = "";
 
-    function paint(px, anim) {
-      var tr = anim ? "transform .35s cubic-bezier(.2,.7,.2,1)" : "none";
-      knob.style.transition = tr;
-      fill.style.transition = anim ? "width .35s cubic-bezier(.2,.7,.2,1)" : "none";
-      knob.style.transform = "translateX(" + px + "px)";
-      fill.style.width = (px + 50) + "px";
-      label.style.opacity = Math.max(0, 1 - px / (max * 0.6 || 1));
-      knob.setAttribute("aria-valuenow", Math.round(max ? px / max * 100 : 0));
+    function paint(px) {
+      knob.style.transition = "none"; fill.style.transition = "none";
+      knob.style.transform = "translateX(" + px.toFixed(2) + "px)";
+      fill.style.width = Math.max(0, px + 50).toFixed(2) + "px";
+      label.style.opacity = Math.max(0, Math.min(1, 1 - px / (max * 0.6 || 1)));
+      knob.setAttribute("aria-valuenow", Math.round(max ? Math.max(0, Math.min(1, px / max)) * 100 : 0));
     }
+    /* один цикл анимации: за пальцем с лёгким запаздыванием, после отпускания пружина с перелётом */
+    function loop(now) {
+      var dt = Math.min(0.032, (now - (last || now)) / 1000 || 0.016); last = now;
+      if (mode === "drag") {
+        x += (target - x) * (1 - Math.pow(0.0008, dt));
+      } else if (mode === "spring") {
+        var f = -220 * (x - target) - 13 * vel;
+        vel += f * dt; x += vel * dt;
+        if (Math.abs(x - target) < 0.3 && Math.abs(vel) < 4) { x = target; mode = ""; }
+      }
+      paint(x);
+      if (mode) raf = requestAnimationFrame(loop); else { raf = 0; last = 0; }
+    }
+    function run(m) { mode = m; if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
+
     function approve() {
       if (busy) return; busy = true;
       set(KEY, ip);
-      paint(max, true);
+      target = max; vel = Math.max(vel, 600); run("spring");
       setTimeout(function () { el.classList.add("ok"); el.querySelector("h2").textContent = t("Подтверждено"); el.querySelector("p").textContent = t("Добро пожаловать обратно."); }, 250);
       setTimeout(function () { el.classList.add("out"); document.documentElement.style.overflow = ""; }, 1300);
       setTimeout(function () { el.remove(); }, 1650);
     }
     knob.addEventListener("pointerdown", function (e) {
-      max = track.clientWidth - 54; drag = true; sx = e.clientX - x;
-      knob.setPointerCapture(e.pointerId);
+      if (busy) return;
+      max = track.clientWidth - 54; drag = true; sx = e.clientX - x; vel = 0;
+      knob.setPointerCapture(e.pointerId); run("drag");
     });
     knob.addEventListener("pointermove", function (e) {
       if (!drag) return;
-      x = Math.min(max, Math.max(0, e.clientX - sx));
-      paint(x, false);
+      var raw = e.clientX - sx;
+      /* резиновое сопротивление за краями */
+      if (raw < 0) raw = -14 * (1 - Math.exp(raw / 40));
+      else if (raw > max) raw = max + 14 * (1 - Math.exp(-(raw - max) / 40));
+      target = raw;
     });
     function up() {
       if (!drag) return; drag = false;
-      if (x >= max * 0.9) approve(); else { x = 0; paint(0, true); }
+      if (x >= max * 0.9) approve(); else { target = 0; run("spring"); }
     }
     knob.addEventListener("pointerup", up);
     knob.addEventListener("pointercancel", up);
