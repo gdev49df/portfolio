@@ -28,3 +28,9 @@ html body .cl-tools .cl-g li { padding: 10px 16px; border-radius: 999px; }
 html body .cl-tools .cl-foot .btn { display: inline-flex; margin: 0; flex: none; }
 @media (max-width: 960px) { .cl-groups { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 @media (max-width: 600px) { .cl-foot { flex-direction: column; align-items: stretch; } html body .cl-tools .cl-foot .btn { justify-content: center; } }
+
+/* тест уровня: в карточке, как остальные блоки */
+#test .ct { max-width: none; padding: clamp(24px, 4vw, 48px); margin-bottom: 80px; border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(90deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); }
+#test .ct > * { max-width: 760px; }
+#test .ct .ct-head { margin-bottom: 16px; font: 700 clamp(28px, 4vw, 44px)/1.1 var(--display); letter-spacing: -.03em; }
+#test .ct .ct-lead { margin: 0 0 32px; color: var(--muted); font-size: 17px; line-height: 1.6; }
