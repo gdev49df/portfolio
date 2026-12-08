@@ -1,8 +1,7 @@
-// мини-окно чата с gDi в правом нижнем углу, только на компьютере
+// мини-окно чата с gDi: справа внизу на компьютере, на телефоне — на весь экран
 (function () {
   "use strict";
   if (document.getElementById("chat-log")) return; // на странице самого чата окно не нужно
-  if (!window.matchMedia("(min-width: 1024px) and (hover: hover)").matches) return;
   var me = document.currentScript, base = me && me.src ? me.src.replace(/js\/gdi-widget\.js.*$/, "") : "/";
   var t = window.t || function (x) { return x; };
 
@@ -28,8 +27,17 @@
   document.body.appendChild(win);
 
   var loaded = false;
+  var mq = window.matchMedia("(max-width: 700px)"), vv = window.visualViewport;
+  /* на телефоне окно занимает видимую область: поле ввода не прячется за клавиатурой */
+  function fit() {
+    if (win.hidden || !mq.matches || !vv) { win.style.height = ""; win.style.top = ""; return; }
+    win.style.height = vv.height + "px"; win.style.top = vv.offsetTop + "px";
+  }
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
   function open(on) {
     win.hidden = !on;
+    document.documentElement.classList.toggle("gdi-lock", on && mq.matches);
+    fit();
     btn.classList.toggle("off", on);
     btn.setAttribute("aria-expanded", on ? "true" : "false");
     if (on) {

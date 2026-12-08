@@ -1,4 +1,4 @@
-/* мини-окно чата gDi: только компьютер */
+/* мини-окно чата gDi */
 .gdi-btn, .gdi-win { position: fixed; right: 24px; bottom: 24px; z-index: 80; font-family: "Onest", system-ui, sans-serif; }
 html[data-theme] .gdi-btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px 0 16px; border: 0; border-radius: 24px; background: #8b5cf6; color: #fff; font: 500 15px/1 "Onest", system-ui, sans-serif; cursor: pointer; transition: background-color .3s, transform .3s, opacity .3s; }
 html[data-theme] .gdi-btn:hover { background: #7c4ae8; transform: translateY(-2px); }
@@ -17,7 +17,24 @@ html[data-theme] .gdi-x:hover { background: var(--line); color: var(--text); }
 .gdi-win .chat-log { padding: 16px; }
 .gdi-win .chat-hints { padding: 4px 16px 12px; }
 .gdi-win .chat-form { padding: 12px 16px; }
-@media (max-width: 1023px), (hover: none) { .gdi-btn, .gdi-win { display: none !important; } }
+@media (max-width: 700px) {
+  .gdi-btn { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+  html[data-theme] .gdi-btn { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50% !important; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  html[data-theme] .gdi-btn span { display: none; }
+  .gdi-btn svg { width: 24px; height: 24px; }
+  .gdi-win { inset: 0; width: 100%; height: 100dvh; max-height: none; border: 0; transform-origin: 50% 100%; }
+  html[data-theme] .gdi-win { border-radius: 0; box-shadow: none; }
+  .gdi-head { padding: calc(12px + env(safe-area-inset-top)) 8px 12px 16px; }
+  html[data-theme] .gdi-x { width: 44px; height: 44px; }
+  .gdi-win .chat-log { padding: 14px 16px; }
+  html[data-theme] .gdi-win .msg { max-width: 90%; font-size: 16px; }
+  html[data-theme] .gdi-win .chat-hints { flex-wrap: nowrap; overflow-x: auto; padding: 4px 16px 10px; scrollbar-width: none; }
+  html[data-theme] .gdi-win .chat-hints button { flex: none; min-height: 40px; padding: 0 14px; }
+  html[data-theme] .gdi-win .chat-form { gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  html[data-theme] .gdi-win .chat-form input { min-height: 46px; font-size: 16px; }
+  html[data-theme] .gdi-win .chat-form button { min-height: 46px; padding: 0 16px; }
+  html.gdi-lock, html.gdi-lock body { overflow: hidden; }
+}
 @media (prefers-reduced-motion: reduce) { .gdi-win, .gdi-btn { transition: none; } }
 
 /* аккуратнее внутри окна: подсказки переносятся, поле и кнопки не сжимаются */
@@ -42,3 +59,4 @@ html[data-theme] .gdi-win .chat-form input, html[data-theme] .gdi-win .gdi-x { b
 html[data-theme] .gdi-win .chat-form button { border-radius: 8px; }
 html[data-theme] .gdi-btn { border-radius: 24px; }
 html[data-theme] .gdi-win .msg { padding: 12px 16px; max-width: 86%; line-height: 1.5; }
+@media (max-width: 700px) { html[data-theme] .gdi-win .chat-hints { flex-wrap: nowrap; overflow-x: auto; } }
