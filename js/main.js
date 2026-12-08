@@ -212,8 +212,10 @@
     el.innerHTML = text.split(/\s+/).map(function (w) { return '<span aria-hidden="true">' + w + "</span>"; }).join(" ");
     var words = el.querySelectorAll("span");
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var hint = document.getElementById("subs-hint");
     function paint() {
       var r = sec.getBoundingClientRect();
+      if (hint) hint.style.opacity = r.top < -40 ? "0" : "";
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - window.innerHeight)));
       var n = calm ? words.length : Math.round(Math.min(1, p * 1.12) * words.length);
       words.forEach(function (w, i) { w.classList.toggle("lit", i < Math.max(n, 3)); });
