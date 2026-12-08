@@ -29,3 +29,13 @@ html[data-theme] .gdi-win .chat-form input { flex: 1; min-width: 0; height: 44px
 html[data-theme] .gdi-win .chat-form input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,92,246,.18); }
 html[data-theme] .gdi-win .chat-form .btn { flex: none; height: 44px; padding: 0 18px; border-radius: 10px; }
 .gdi-win .msg { max-width: 88%; font-size: 15px; }
+
+/* окно: без скруглений, один фон, поле ввода внизу */
+html[data-theme] .gdi-win { border-radius: 0; box-shadow: 0 16px 48px rgba(0,0,0,.45); }
+html[data-theme] .gdi-win .chat { display: flex; flex-direction: column; background: none; border: 0; border-radius: 0; box-shadow: none; }
+html[data-theme] .gdi-win .chat-log { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
+html[data-theme] .gdi-win .chat-hints { display: flex; flex-wrap: wrap; flex: none; padding: 4px 16px 12px; }
+html[data-theme] .gdi-win .chat-form { display: flex; flex: none; border-top: 1px solid var(--line); }
+html[data-theme] .gdi-win .msg, html[data-theme] .gdi-win .chat-hints button, html[data-theme] .gdi-win .chat-form input, html[data-theme] .gdi-win .gdi-x, html[data-theme] .gdi-win .btn { border-radius: 0; }
+html[data-theme] .gdi-btn { border-radius: 0; }
+html[data-theme] .gdi-win .chat-form button, html[data-theme] .gdi-win .chat-form .btn { border-radius: 0 !important; }
