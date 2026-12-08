@@ -1485,3 +1485,4 @@ html[data-theme] .link-card:hover svg { color: var(--accent); transform: transla
 .demo-laptop .demo-dev { border-radius: 0; overflow: visible; border: 0; }
 .demo-laptop .demo-fit { border-radius: 0; background: transparent; }
 .demo-laptop .demo-fit iframe { border-radius: 0; }
+.case-pic.demo-on, .case-cover.demo-on, .demo, .demo-dev, .demo-fit, .demo-fit iframe { border-radius: 0 !important; }
