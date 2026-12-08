@@ -698,3 +698,28 @@
   });
   on(items[0]);
 })();
+
+/* раскрывающиеся блоки «варианты сайтов / PWA»: плавная высота */
+(function () {
+  function init() {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("details.cat-col").forEach(function (d) {
+      var sum = d.querySelector("summary"), ul = d.querySelector("ul"), run = null;
+      if (!sum || !ul) return;
+      sum.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (calm) { d.open = !d.open; return; }
+        if (run) run.cancel();
+        var opening = !d.open;
+        ul.style.overflow = "hidden";
+        if (opening) { d.open = true; }
+        var full = ul.scrollHeight;
+        var from = opening ? 0 : ul.offsetHeight, to = opening ? full : 0;
+        run = ul.animate([{ height: from + "px", opacity: opening ? 0 : 1 }, { height: to + "px", opacity: opening ? 1 : 0 }], { duration: 380, easing: "cubic-bezier(.2,.7,.2,1)" });
+        run.onfinish = function () { run = null; ul.style.overflow = ""; if (!opening) d.open = false; };
+        run.oncancel = function () { ul.style.overflow = ""; };
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
