@@ -17,3 +17,14 @@ ul.cl-card li span { padding-top: 8px; }
 @media (max-width: 600px) { ul.cl-card { grid-template-columns: minmax(0, 1fr); } .cl-tools ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-tools .btn { width: 100%; justify-content: center; } }
 html body section.cl + section.cl { padding-top: 64px; }
 #test { scroll-margin-top: 80px; }
+
+/* инструменты: группы по задачам */
+.cl-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.cl-g h3 { margin: 0 0 16px; color: var(--muted); font: 500 14px/1.2 var(--body); }
+html body .cl-tools .cl-g ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+html body .cl-tools .cl-g li { padding: 10px 16px; border-radius: 999px; }
+.cl-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.cl-foot p { margin: 0; color: var(--muted); font-size: 15px; max-width: 44ch; }
+html body .cl-tools .cl-foot .btn { display: inline-flex; margin: 0; flex: none; }
+@media (max-width: 960px) { .cl-groups { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 600px) { .cl-foot { flex-direction: column; align-items: stretch; } html body .cl-tools .cl-foot .btn { justify-content: center; } }
