@@ -36,6 +36,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://site.gdev.uk/courses</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://site.gdev.uk/terms</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.3</priority>
@@ -74,11 +79,6 @@
     <loc>https://site.gdev.uk/work/tapty</loc>
     <lastmod>2026-11-28</lastmod>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://site.gdev.uk/community</loc>
-    <lastmod>2026-12-05</lastmod>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://site.gdev.uk/events</loc>

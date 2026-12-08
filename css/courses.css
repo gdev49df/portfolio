@@ -1,0 +1,18 @@
+/* страница курсов */
+.cl { padding: 48px 0 0; }
+.cl:last-of-type { padding-bottom: 24px; }
+.cl h2 { margin: 0 0 24px; font: 700 clamp(28px, 4vw, 44px)/1.1 var(--display); letter-spacing: -.03em; }
+.cl-card { margin: 0; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(90deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); }
+ul.cl-card { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }
+.cl-card li { display: flex; gap: 16px; align-items: flex-start; font-size: 16px; line-height: 1.4; }
+ul.cl-card li i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(139,92,246,.14); color: var(--accent); }
+ul.cl-card li i svg { width: 20px; height: 20px; }
+ul.cl-card li span { padding-top: 8px; }
+.cl-tools ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.cl-tools li { align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.03); font-size: 16px; }
+.cl-tools li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.cl-tools .btn { display: flex; width: max-content; margin: 32px auto 0; }
+.ct-more { padding: 16px 0 0; }
+@media (max-width: 960px) { ul.cl-card { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-tools ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { ul.cl-card { grid-template-columns: minmax(0, 1fr); } .cl-tools ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-tools .btn { width: 100%; justify-content: center; } }
+html body section.cl + section.cl { padding-top: 64px; }

@@ -4,6 +4,11 @@
   "use strict";
 
   var T = {
+    "Курсы": ["Курстар", "Courses"],
+    "Курсы по вайбкодингу": ["Вайбкодинг курстары", "Vibe coding courses"],
+    "Чему научитесь": ["Нені үйренесіз", "What you'll learn"],
+    "С какими инструментами будете работать": ["Қандай құралдармен жұмыс істейсіз", "Tools you'll work with"],
+    "О курсе: программа, цена, что получишь": ["Курс туралы: бағдарлама, баға, не аласың", "About the course: program, price, what you get"],
     "Научу делать сайты и боты с Claude": ["Claude көмегімен сайттар мен боттар жасауды үйретемін", "I'll teach you to build sites and bots with Claude"],
     "Индивидуальный курс: за 10 уроков ты сам собираешь сайт и Telegram-бота для бизнеса.": ["Жеке курс: 10 сабақта бизнеске арналған сайт пен Telegram-ботты өзің жинайсың.", "A one-on-one course: in 10 lessons you build a website and a Telegram bot for a business yourself."],
     "Пройти тест уровня": ["Деңгей тестінен өту", "Take the level test"],
