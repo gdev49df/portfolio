@@ -1541,3 +1541,29 @@ html[data-theme] .promo-x { color: rgba(255,255,255,.7); }
 html[data-theme] .promo-x:hover { color: #fff; }
 @media (max-width: 700px) { html body .promo-ico { display: none; } html body .promo-pct { padding: 4px 9px; } }
 @media (max-width: 700px) { html body .promo-go { display: none; } }
+
+/* плашка v3: сиреневая, крупная скидка, белая кнопка, лёгкий снег */
+html body .promo { height: 44px; background: #8b5cf6; border-bottom: 0; color: #fff; overflow: hidden; }
+html body .promo::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(circle, #fff 1.2px, transparent 1.8px), radial-gradient(circle, #fff 1px, transparent 1.6px), radial-gradient(circle, #fff 1.4px, transparent 2px);
+  background-size: 97px 44px, 61px 44px, 139px 44px; background-position: 10px 6px, 30px 24px, 70px 14px; animation: promoSnow 9s linear infinite; }
+@keyframes promoSnow { to { background-position: 10px 50px, 30px 68px, 70px 58px; } }
+@media (prefers-reduced-motion: reduce) { html body .promo::before { animation: none; } }
+html body .promo-in { position: relative; gap: 16px; padding: 0 56px; }
+html body .promo-eye { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: .02em; opacity: .9; }
+html body .promo-eye svg { width: 16px; height: 16px; }
+html body .promo-pct { padding: 0; border-radius: 0; background: none; color: #fff; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+html body .promo-t { font-size: 14px; font-weight: 500; }
+html body .promo-go { gap: 6px; padding: 8px 16px; border: 0; border-radius: 999px; background: #fff; color: #5b21b6; font-size: 13px; font-weight: 600; transition: transform .3s, box-shadow .3s; }
+html body .promo-in:hover .promo-go { background: #fff; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(30,10,80,.35); }
+html[data-theme] .promo-x { height: 44px; color: #fff; }
+html.has-promo body { padding-top: 44px; }
+html.has-promo .hdr { top: 44px; }
+@media (max-width: 700px) {
+  html body .promo-eye svg { display: none; }
+  html body .promo-in { gap: 10px; padding: 0 48px 0 16px; justify-content: flex-start; }
+  html body .promo-pct { font-size: 20px; order: -1; }
+  html body .promo-eye { font-size: 13px; }
+  html body .promo-t { display: none; }
+  html body .promo-go { display: none; }
+}
