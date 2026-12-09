@@ -1513,3 +1513,16 @@ html[data-theme] .msg a { display: block; width: fit-content; margin-top: 10px; 
 /* отступы между сообщениями чата */
 html[data-theme] .chat-log { gap: 12px; }
 html[data-theme] .chat-log .msg { margin: 0; }
+
+/* новогодняя плашка */
+.promo { position: fixed; top: 0; left: 0; right: 0; z-index: 61; height: 40px; display: flex; align-items: center; background: #8b5cf6; color: #fff; font: 500 14px/1 "Onest", system-ui, sans-serif; }
+.promo-in { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 12px; height: 100%; padding: 0 48px; color: inherit; text-decoration: none; }
+.promo-pct { padding: 4px 8px; background: #fff; color: #5b21b6; font-weight: 600; font-size: 13px; letter-spacing: 0; }
+.promo-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.promo-go { white-space: nowrap; opacity: .85; transition: opacity .3s; }
+.promo-in:hover .promo-go { opacity: 1; }
+html[data-theme] .promo-x { position: absolute; right: 8px; top: 0; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: .85; }
+.promo-x svg { width: 16px; height: 16px; }
+html.has-promo body { padding-top: 40px; }
+html.has-promo .hdr { top: 40px; }
+@media (max-width: 700px) { .promo-go { display: none; } .promo-in { padding: 0 44px 0 16px; justify-content: flex-start; } .promo-t { font-size: 13px; } }

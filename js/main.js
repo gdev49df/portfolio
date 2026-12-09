@@ -723,3 +723,22 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+/* новогодняя плашка со скидкой */
+(function () {
+  function init() {
+    try { if (sessionStorage.getItem("gdev-promo-x")) return; } catch (e) {}
+    var t = (window.I18N && window.I18N.t) ? window.I18N.t : function (s) { return s; };
+    var bar = document.createElement("div");
+    bar.className = "promo"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", t("Новогодняя скидка"));
+    bar.innerHTML = '<a class="promo-in" href="/quiz"><b class="promo-pct">−30%</b><span class="promo-t">' + t("Новогодняя скидка 30% на все услуги") + '</span><span class="promo-go">' + t("Обсудить проект") + ' →</span></a>' +
+      '<button class="promo-x" type="button" aria-label="' + t("Закрыть") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    document.documentElement.classList.add("has-promo");
+    bar.querySelector(".promo-x").addEventListener("click", function () {
+      try { sessionStorage.setItem("gdev-promo-x", "1"); } catch (e) {}
+      document.documentElement.classList.remove("has-promo"); bar.remove();
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
