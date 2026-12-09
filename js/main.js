@@ -727,11 +727,12 @@
 /* новогодняя плашка со скидкой */
 (function () {
   function init() {
+    if (Date.now() > Date.parse("2027-01-10T23:59:59+05:00")) return; /* акция закончилась */
     try { if (sessionStorage.getItem("gdev-promo-x")) return; } catch (e) {}
     var t = (window.I18N && window.I18N.t) ? window.I18N.t : function (s) { return s; };
     var bar = document.createElement("div");
     bar.className = "promo"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", t("Новогодняя скидка"));
-    bar.innerHTML = '<a class="promo-in" href="/quiz"><span class="promo-eye">' + t("Новогодняя скидка") + '</span><b class="promo-pct">−30%</b><span class="promo-t">' + t("на все услуги") + '</span><span class="promo-go">' + t("Обсудить проект") + '<i aria-hidden="true">→</i></span></a>' +
+    bar.innerHTML = '<a class="promo-in" href="/quiz"><span class="promo-eye">' + t("Новогодняя скидка") + '</span><b class="promo-pct">−20%</b><span class="promo-t">' + t("на все услуги до 10 января") + '</span><span class="promo-go">' + t("Обсудить проект") + '<i aria-hidden="true">→</i></span></a>' +
       '<button class="promo-x" type="button" aria-label="' + t("Закрыть") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     document.body.insertBefore(bar, document.body.firstChild);
     document.documentElement.classList.add("has-promo");
