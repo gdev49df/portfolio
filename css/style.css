@@ -1509,3 +1509,7 @@ html[data-theme] .link-card:hover svg { color: var(--accent); transform: transla
 /* ответы чата: переносы строк, ссылка отдельной строкой */
 html[data-theme] .msg { white-space: pre-line; }
 html[data-theme] .msg a { display: block; width: fit-content; margin-top: 10px; }
+
+/* отступы между сообщениями чата */
+html[data-theme] .chat-log { gap: 12px; }
+html[data-theme] .chat-log .msg { margin: 0; }
