@@ -1526,3 +1526,18 @@ html[data-theme] .promo-x { position: absolute; right: 8px; top: 0; width: 40px;
 html.has-promo body { padding-top: 40px; }
 html.has-promo .hdr { top: 40px; }
 @media (max-width: 700px) { .promo-go { display: none; } .promo-in { padding: 0 44px 0 16px; justify-content: flex-start; } .promo-t { font-size: 13px; } }
+
+/* плашка: тёмная, с сиреневым акцентом */
+html body .promo { background: linear-gradient(90deg, #1b1630, #2a1d52 50%, #1b1630); color: #fff; border-bottom: 1px solid rgba(139,92,246,.35); }
+html body .promo-in { gap: 14px; }
+html body .promo-ico { width: 18px; height: 18px; color: #c4b5fd; flex: none; }
+html body .promo-pct { padding: 5px 10px; border-radius: 999px; background: #8b5cf6; color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+html body .promo-t { font-size: 14px; font-weight: 500; }
+html body .promo-go { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; opacity: 1; font-size: 13px; transition: background-color .3s, border-color .3s; }
+html body .promo-go i { font-style: normal; transition: transform .3s; }
+html body .promo-in:hover .promo-go { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.4); }
+html body .promo-in:hover .promo-go i { transform: translateX(3px); }
+html[data-theme] .promo-x { color: rgba(255,255,255,.7); }
+html[data-theme] .promo-x:hover { color: #fff; }
+@media (max-width: 700px) { html body .promo-ico { display: none; } html body .promo-pct { padding: 4px 9px; } }
+@media (max-width: 700px) { html body .promo-go { display: none; } }
