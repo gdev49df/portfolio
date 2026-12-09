@@ -70,3 +70,7 @@ html[data-theme] .gdi-win .msg { padding: 12px 16px; max-width: 86%; line-height
 @media (max-width: 700px) {
   html[data-theme] .gdi-win .chat-form input, html[data-theme] .gdi-win .chat-form button, html[data-theme] .gdi-win .chat-form .btn { border-radius: 24px !important; }
 }
+
+/* переносы строк в ответах и ссылка на своей строке */
+html[data-theme] .msg { white-space: pre-line; }
+html[data-theme] .msg a { display: block; width: fit-content; margin-top: 10px; }

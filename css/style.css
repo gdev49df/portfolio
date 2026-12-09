@@ -1505,3 +1505,7 @@ html[data-theme] .link-card:hover svg { color: var(--accent); transform: transla
 .cat-col summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .cat-col:not([open]) summary p { margin-bottom: 0; }
 .cat-col summary h3, .cat-col summary p { transition: margin .3s; }
+
+/* ответы чата: переносы строк, ссылка отдельной строкой */
+html[data-theme] .msg { white-space: pre-line; }
+html[data-theme] .msg a { display: block; width: fit-content; margin-top: 10px; }
