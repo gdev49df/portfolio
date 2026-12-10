@@ -1250,3 +1250,11 @@ html.has-promo .hdr { top: 44px; }
 /* заставка: прямые углы, изгиб только при уходе вверх (иначе в углах просвечивает страница, например кнопка gDi) */
 html[data-theme] body .intro { border-radius: 0; }
 @keyframes introOut { from { border-radius: 0; } to { transform: translateY(-105%); border-radius: 0 0 50% 50% / 0 0 12vh 12vh; } }
+
+/* телефон: удобные зоны нажатия в подвале и ссылках */
+@media (max-width: 700px) {
+  .ftr-col { gap: 0; }
+  .ftr-col a { display: inline-flex; align-items: center; min-height: 40px; padding-bottom: 0; }
+  .ftr-bot a, .ftr-report { display: inline-block; padding: 10px 0; }
+  .link-arrow { display: inline-block; padding: 8px 0 6px; }
+}

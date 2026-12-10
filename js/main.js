@@ -95,7 +95,7 @@
         '<nav class="ftr-col" aria-label="' + t("Разделы") + '"><h4>' + t("Разделы") + "</h4>" + flinks + "</nav>" +
         '<nav class="ftr-col" aria-label="' + t("Документы") + '"><h4>' + t("Документы") + '</h4><a href="/terms">' + t("Условия работы") + '</a><a href="/privacy">' + t("Политика конфиденциальности") + "</a></nav>" +
         '<div class="ftr-col"><h4>' + t("Связаться") + "</h4>" + cons + "</div></div>" +
-        '<p class="ftr-hint">' + t("Нашли ошибку на сайте? Выделите текст с ошибкой, нажмите Ctrl+Enter и напишите нам") + ' <button type="button" class="ftr-report">' + t("Сообщить об ошибке") + "</button></p>" +
+        '<p class="ftr-hint">' + (window.matchMedia && matchMedia("(hover: none)").matches ? t("Нашли ошибку на сайте? Напишите нам") : t("Нашли ошибку на сайте? Выделите текст с ошибкой, нажмите Ctrl+Enter и напишите нам")) + ' <button type="button" class="ftr-report">' + t("Сообщить об ошибке") + "</button></p>" +
         '<div class="ftr-bot"><span>© <span id="y"></span> ' + t("Разработано") + ' gDev</span>' +
         '<a href="/privacy">' + t("Политика конфиденциальности") + "</a></div>" +
         "</div></footer>";
