@@ -83,6 +83,7 @@ window.PROJECTS = [
     id: "mid-century",
     real: true,
     spec: { kb: 21, req: 2 },
+    demo: { embed: "https://gdev49df.github.io/mid-century/#living", device: "laptop" },
     img: "img/mid-century.jpg",
     hero: "img/mid-century-case.jpg",
     points: ["Трёхмерная модель гостиной с кухней и подписанными точками обзора", "10 ракурсов с плавными пролётами камеры и автотуром", "Стрелки, клавиши ← / → и вращение мышью"],
