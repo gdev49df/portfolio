@@ -80,6 +80,25 @@ window.PROJECTS = [
     links: [{ label: "Открыть приложение", url: "https://tasqly.gdev.uk/" }]
   },
   {
+    id: "mid-century",
+    real: true,
+    spec: { kb: 21, req: 2 },
+    img: "img/mid-century.jpg",
+    hero: "img/mid-century-case.jpg",
+    points: ["Трёхмерная модель гостиной с кухней и подписанными точками обзора", "10 ракурсов с плавными пролётами камеры и автотуром", "Стрелки, клавиши ← / → и вращение мышью"],
+    title: "Mid-Century",
+    type: "3D-просмотр интерьера",
+    cat: "web",
+    glyph: "M",
+    c1: "#d97706",
+    c2: "#1c1410",
+    featured: false,
+    short: "3D-просмотр гостиной в стиле mid-century с плавными пролётами камеры.",
+    desc: "Mid-Century — просмотр 3D-модели гостиной в стиле середины века. Камера плавно пролетает между десятью ракурсами: диван, кухня, детали интерьера. Можно включить автотур, листать стрелками и клавишами или вращать сцену мышью.",
+    stack: ["HTML", "CSS", "JavaScript", "three.js"],
+    links: []
+  },
+  {
     id: "tapty",
     real: true,
     img: "img/tapty.jpg",
