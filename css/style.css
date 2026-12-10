@@ -1567,3 +1567,7 @@ html.has-promo .hdr { top: 44px; }
   html body .promo-t { display: none; }
   html body .promo-go { display: none; }
 }
+
+/* заставка: прямые углы, изгиб только при уходе вверх (иначе в углах просвечивает страница, например кнопка gDi) */
+html[data-theme] body .intro { border-radius: 0; }
+@keyframes introOut { from { border-radius: 0; } to { transform: translateY(-105%); border-radius: 0 0 50% 50% / 0 0 12vh 12vh; } }
