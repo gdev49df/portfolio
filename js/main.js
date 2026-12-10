@@ -728,7 +728,12 @@
 (function () {
   function init() {
     if (Date.now() > Date.parse("2027-01-10T23:59:59+05:00")) return; /* акция закончилась */
-    try { if (sessionStorage.getItem("gdev-promo-x")) return; } catch (e) {}
+    /* закрытая плашка не возвращается при переходах по сайту, но появляется снова после обновления страницы */
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (nav && nav.type === "reload") sessionStorage.removeItem("gdev-promo-x");
+      if (sessionStorage.getItem("gdev-promo-x")) return;
+    } catch (e) {}
     var t = (window.I18N && window.I18N.t) ? window.I18N.t : function (s) { return s; };
     var bar = document.createElement("div");
     bar.className = "promo"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", t("Новогодняя скидка"));
