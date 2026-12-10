@@ -23,7 +23,6 @@
     '<div class="box chat"><div class="chat-log" id="chat-log" role="log" aria-live="polite" data-native-scroll></div>' +
     '<div class="chat-hints" id="chat-hints"></div>' +
     '<form class="chat-form" id="chat-form"><input id="chat-input" type="text" maxlength="600" autocomplete="off" placeholder="' + t("Задайте вопрос") + '" aria-label="' + t("Сообщение") + '"><button class="btn sm" type="submit">' + t("Отправить") + "</button></form></div>";
-  document.body.appendChild(btn);
   document.body.appendChild(win);
 
   var loaded = false;
@@ -54,6 +53,12 @@
     }
   }
   btn.addEventListener("click", function () { open(true); });
+  /* вход в чат: ссылка «AI-агент» в подвале */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-gdi-open]");
+    if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation(); open(true);
+  }, true);
   win.querySelector(".gdi-x").addEventListener("click", function () { open(false); btn.focus(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !win.hidden) open(false); });
 })();
