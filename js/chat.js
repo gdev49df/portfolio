@@ -3,7 +3,7 @@
    разверните worker/gdev-api.js в Cloudflare и впишите в API адрес воркера (без / на конце). */
 (function () {
   "use strict";
-  var API = "";
+  var API = "https://portfolio.wsmp.workers.dev";
   var AI_URL = API ? API + "/chat" : "";
 
   var log = document.getElementById("chat-log");
