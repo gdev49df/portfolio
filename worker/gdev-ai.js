@@ -8,6 +8,23 @@ const SYSTEM = `Ты gDi, помощник на сайте gDev. gDev — это
 Контакты: Telegram @ddwwks, WhatsApp +7 775 121 32 71, work@gdev.uk.
 Отвечай коротко, обычным текстом без разметки. Говори только о gDev и разработке сайтов. Не выдумывай цены, скидки, сроки и обещания: если не знаешь, предложи написать в Telegram.`;
 
+// Лимит запросов на IP: окно LIMIT_WINDOW секунд, не больше LIMIT_MAX запросов.
+// Счётчик хранится в кэше Cloudflare (без привязок), он свой в каждом дата-центре.
+const LIMIT_MAX = 12;
+const LIMIT_WINDOW = 60;
+async function overLimit(request) {
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const key = new Request("https://rate.gdev.invalid/" + encodeURIComponent(ip));
+  const cache = caches.default;
+  const hit = await cache.match(key);
+  const n = hit ? parseInt(await hit.text(), 10) || 0 : 0;
+  if (n >= LIMIT_MAX) return true;
+  await cache.put(key, new Response(String(n + 1), {
+    headers: { "cache-control": "max-age=" + LIMIT_WINDOW },
+  }));
+  return false;
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("origin") || "";
@@ -21,8 +38,12 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers });
     if (request.method !== "POST" || !ORIGINS.includes(origin)) return json({ error: "forbidden" }, 403);
 
+    if (await overLimit(request)) return json({ error: "rate limit" }, 429);
+
+    const raw = await request.text();
+    if (raw.length > 8000) return json({ error: "too large" }, 413);
     let data;
-    try { data = await request.json(); } catch { return json({ error: "bad request" }, 400); }
+    try { data = JSON.parse(raw); } catch { return json({ error: "bad request" }, 400); }
     const messages = (Array.isArray(data?.messages) ? data.messages : [])
       .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
       .slice(-8)
