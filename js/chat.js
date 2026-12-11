@@ -1,9 +1,10 @@
 /* Чат gDi.
    Пока AI_URL пустой, отвечает по готовой базе (без сервера). Чтобы подключить нейросеть,
-   разверните worker/gdev-ai.js в Cloudflare и впишите сюда адрес воркера. */
+   разверните worker/gdev-api.js в Cloudflare и впишите в API адрес воркера (без / на конце). */
 (function () {
   "use strict";
-  var AI_URL = "";
+  var API = "";
+  var AI_URL = API ? API + "/chat" : "";
 
   var log = document.getElementById("chat-log");
   var form = document.getElementById("chat-form");
