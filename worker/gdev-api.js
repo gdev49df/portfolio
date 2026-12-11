@@ -2,7 +2,7 @@
 //   POST /chat      чат gDi
 //   POST /estimate  расчёт стоимости по описанию проекта
 // Секрет: GROQ_API_KEY. Необязательная переменная: MODEL (модель для чата).
-const ORIGINS = ["https://gdev.uk", "https://site.gdev.uk"];
+const ORIGINS = ["https://gdev.uk", "https://site.gdev.uk", "https://portfolio.wsmp.workers.dev"];
 const GROQ = "https://api.groq.com/openai/v1/chat/completions";
 
 const SYSTEM = `Ты gDi, помощник на сайте gDev. gDev — это Ғалым, дизайнер и разработчик из Астаны: сайты и PWA-приложения на чистом HTML, CSS и JavaScript.
