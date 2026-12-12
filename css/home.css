@@ -597,10 +597,10 @@ a.work { color: inherit; }
 .sc-main.swap { opacity: 0; transform: translateY(8px); }
 .sc-pic { display: block; }
 .sc-pic:hover .cover { border-color: rgba(167,139,250, .55); }
-.sc-pic:hover .cover img { transform: scale(1.03); }
-.sc-type { color: var(--accent); font-size: 14px; margin-bottom: 14px; }
+.sc-pic:hover .cover img, .sc-card:hover .cover img { transform: scale(1.04); }
+.sc-type { color: var(--accent); font-size: 14px; margin-bottom: 8px; }
 .sc-info h3 { font-size: clamp(26px, 3vw, 40px); line-height: 1.1; }
-.sc-text { color: var(--muted); margin: 16px 0 28px; max-width: 42ch; font-size: 16px; }
+.sc-text { color: var(--muted); margin: 10px 0 20px; max-width: 42ch; font-size: 16px; }
 .sc-info .btn svg { width: 16px; height: 16px; margin-left: 4px; vertical-align: -2px; }
 .sc-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 20px; margin-top: clamp(28px, 4vw, 48px); }
 .sc-card { display: flex; flex-direction: column; text-align: left; gap: 0; cursor: pointer; background: none; border: 0; padding: 0; color: inherit; font: inherit; }
@@ -626,7 +626,7 @@ a.work { color: inherit; }
 .cover { will-change: transform; transform-style: preserve-3d; }
 .cover.tilting { transition: border-color .4s var(--ease), box-shadow .3s ease !important; box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 40px rgba(167,139,250, .12); border-color: rgba(167,139,250, .55); }
 .cover.tilt-back { transition: transform .7s cubic-bezier(.2, .9, .25, 1.2), border-color .6s var(--ease), box-shadow .6s ease !important; }
-.cover.tilting img, .cover.tilting .glyph { transform: none !important; }
+.cover.tilting .glyph { transform: none !important; }
 .cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .22), transparent 55%); }
 .cover.tilting::after { opacity: 1; }
 @media (hover: hover) { .sc-card:hover .cover, .sc-pic:hover .cover, a.work:hover .cover { transform: none; } .sc-card:hover .cover.tilting, .sc-pic:hover .cover.tilting { transform: unset; } }
@@ -1271,3 +1271,7 @@ html[data-theme="light"] .hero-tag { color: #6b6a85; }
 /* кнопка «Открыть проект»: белая, фиолетовый текст */
 html[data-theme] .sc-info .btn { background: #fff; color: var(--accent); border: 1px solid #fff; }
 html[data-theme] .sc-info .btn:hover { background: #f1ecff; color: var(--accent2); border-color: #f1ecff; }
+
+/* малая подпись над заголовком раздела */
+.sec-tag { margin: 0 0 10px; font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: #8d8ba8; }
+html[data-theme="light"] .sec-tag { color: #6b6a85; }

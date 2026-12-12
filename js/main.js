@@ -29,6 +29,7 @@
     ["home", "/", t("Главная")],
     ["services", "/services", t("Услуги")],
     ["portfolio", "/portfolio", t("Портфолио")],
+    ["reviews", "/reviews", t("Отзывы")],
     ["courses", "/courses", t("Курсы")],
     ["about", "/about", t("Обо мне")],
     ["contacts", "/contacts", t("Контакты")]
@@ -85,7 +86,7 @@
 
     var ftr = document.getElementById("site-footer");
     if (ftr) {
-      var flinks = NAV.map(function (n) { return '<a href="' + n[1] + '">' + n[2] + "</a>"; }).join("") + '<a href="/reviews">' + t("Отзывы") + '</a><a href="/ai" data-gdi-open>' + t("AI-агент") + "</a>";
+      var flinks = NAV.map(function (n) { return '<a href="' + n[1] + '">' + n[2] + "</a>"; }).join("") + '<a href="/ai" data-gdi-open>' + t("AI-агент") + "</a>";
       var cons = [["Telegram", TG], ["WhatsApp", WA], ["Instagram", IG], ["work@gdev.uk", MAIL]].map(function (c) { return '<a href="' + c[1] + '" target="_blank" rel="noopener">' + c[0] + "</a>"; }).join("");
       ftr.innerHTML =
         '<footer class="ftr"><div class="wrap">' +
@@ -337,12 +338,12 @@
     function draw() {
       var p = all.filter(function (x) { return x.id === cur; })[0];
       main.innerHTML = '<a class="sc-pic" href="/work/' + p.id + '" aria-label="' + t(p.title) + '">' + cv(p) + "</a>" +
-        '<div class="sc-info"><p class="sc-type">' + t(p.type) + "</p><h3>" + t(p.title) + "</h3><p class=\"sc-text\">" + t(p.short) + '</p><a class="btn" href="/work/' + p.id + '">' + t("Открыть проект") + " " + ARROW + "</a>" + (p.reviews ? '<a class="sc-rev" href="' + p.reviews + '">' + t("Отзывы клиентов") + "</a>" : "") + "</div>";
+        '<div class="sc-info"><p class="sc-type">' + t(p.type) + "</p><h3>" + t(p.title) + "</h3><p class=\"sc-text\">" + t(p.short) + '</p><a class="btn" href="/work/' + p.id + '">' + t("Открыть проект") + " " + ARROW + "</a>" + "</div>";
       var rest = all.filter(function (x) { return x.id !== cur; });
       grid.style.setProperty("--cols", Math.min(rest.length, 4));
       grid.innerHTML = rest.map(function (x) {
         var card = '<button type="button" class="sc-card" data-id="' + x.id + '">' + cv(x) + '<span class="sc-name">' + t(x.title) + '</span><span class="sc-sub">' + t(x.type) + "</span></button>";
-        return x.reviews ? '<div class="sc-cell">' + card + '<a class="sc-rev sc-rev-s" href="' + x.reviews + '">' + t("Отзыв клиента") + "</a></div>" : card;
+        return card;
       }).join("");
     }
     draw();
