@@ -1258,3 +1258,7 @@ html[data-theme] body .intro { border-radius: 0; }
   .ftr-bot a, .ftr-report { display: inline-block; padding: 10px 0; }
   .link-arrow { display: inline-block; padding: 8px 0 6px; }
 }
+
+/* hero: белая кнопка, фиолетовый текст */
+html[data-theme] .btn.light.hero-view { background: #fff; color: var(--accent); border: 1px solid #fff; }
+html[data-theme] .btn.light.hero-view:hover { background: #f1ecff; color: var(--accent2); border-color: #f1ecff; }
