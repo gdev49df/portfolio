@@ -635,14 +635,39 @@
   (function () {
     var SEL = ".sc-pic", cur = null, st = null, moved = 0, raf = 0;
     function cover(el) { return el.querySelector(".cover"); }
-    function apply(c, rx, ry, gx, gy, k) {
-      c.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) scale(" + (1 + k * 0.01).toFixed(3) + ")";
-      c.style.setProperty("--gx", gx + "%"); c.style.setProperty("--gy", gy + "%");
+    /* плавное следование с инерцией: значения догоняют цель каждый кадр, возврат мягче и дольше */
+    var act = [], last = 0, calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function paint(c, t) {
+      c.style.transform = "perspective(900px) rotateX(" + t.rx.toFixed(3) + "deg) rotateY(" + t.ry.toFixed(3) + "deg) scale(" + (1 + t.k * 0.01).toFixed(4) + ")";
+      c.style.setProperty("--gx", t.gx.toFixed(1) + "%"); c.style.setProperty("--gy", t.gy.toFixed(1) + "%");
+    }
+    function loop(now) {
+      var dt = Math.min(48, now - last); last = now; var busy = false;
+      for (var i = act.length - 1; i >= 0; i--) {
+        var c = act[i], t = c._t, a = calm ? 1 : 1 - Math.exp(-dt / t.tau);
+        t.rx += (t.trx - t.rx) * a; t.ry += (t.try_ - t.ry) * a; t.gx += (t.tgx - t.gx) * a; t.gy += (t.tgy - t.gy) * a; t.k += (t.tk - t.k) * a;
+        var near = Math.abs(t.trx - t.rx) < 0.004 && Math.abs(t.try_ - t.ry) < 0.004 && Math.abs(t.tk - t.k) < 0.004 && Math.abs(t.tgx - t.gx) < 0.2 && Math.abs(t.tgy - t.gy) < 0.2;
+        if (near && t.rest) {
+          c.style.transform = ""; c.style.removeProperty("--gx"); c.style.removeProperty("--gy"); c.style.removeProperty("transition");
+          c.classList.remove("tilt-back"); t.on = false; act.splice(i, 1); continue;
+        }
+        if (!near) busy = true;
+        paint(c, t);
+      }
+      raf = busy ? requestAnimationFrame(loop) : 0;
+    }
+    function aim(c, rx, ry, gx, gy, k, rest) {
+      var t = c._t || (c._t = { rx: 0, ry: 0, gx: 50, gy: 50, k: 0 });
+      t.trx = rx; t.try_ = ry; t.tk = k; t.rest = rest; t.tau = rest ? 150 : 85;
+      if (rest) { t.tgx = t.gx; t.tgy = t.gy; } else { t.tgx = gx; t.tgy = gy; }
+      if (!t.on) { t.on = true; act.push(c); c.style.setProperty("transition", "border-color .4s ease, box-shadow .3s ease", "important"); }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
     }
     function reset(c) {
       if (!c) return;
       c.classList.remove("tilting"); c.classList.add("tilt-back");
-      c.style.transform = ""; c.style.removeProperty("--gx"); c.style.removeProperty("--gy");
+      if (c._t && c._t.on) aim(c, 0, 0, 0, 0, 0, true);
+      else { c.style.transform = ""; c.style.removeProperty("--gx"); c.style.removeProperty("--gy"); }
     }
     function move(c, e, el, drag) {
       var r = c.getBoundingClientRect();
@@ -650,7 +675,7 @@
       var max = 5;
       if (drag) max *= 1.6;
       c.classList.remove("tilt-back"); c.classList.add("tilting");
-      apply(c, (0.5 - py) * max, (px - 0.5) * max * 1.6, Math.round(px * 100), Math.round(py * 100), 1);
+      aim(c, (0.5 - py) * max, (px - 0.5) * max * 1.6, px * 100, py * 100, 1, false);
     }
     document.addEventListener("pointermove", function (e) {
       if (st && st.id === e.pointerId) {
