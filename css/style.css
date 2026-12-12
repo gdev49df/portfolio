@@ -1609,3 +1609,25 @@ html[data-theme="light"] .chips li { background: rgba(23,24,28,.02); }
 .stmt .stw.on.acc { color: #a78bfa; }
 html[data-theme="light"] .stmt .stw { color: rgba(23,24,28,.2); }
 html[data-theme="light"] .stmt .stw.on.acc { color: #6d3fe0; }
+
+/* шапка: только «Обсудить проект» и «Меню», всё остальное в полноэкранном меню */
+.hnav, .hdr .theme-btn, .hdr .lang { display: none !important; }
+.menu-btn { display: inline-flex !important; }
+.hdr .logo { margin-right: auto; }
+.hdr-cta { display: inline-flex; align-items: center; padding: 12px 22px; margin-right: 28px; border-radius: 10px; background: #fff; color: #0b0b10; font-size: 15px; font-weight: 500; white-space: nowrap; transition: background .3s ease, transform .3s ease; }
+.hdr-cta:hover { background: #ece6ff; }
+html[data-theme="light"] .hdr-cta { background: #17181c; color: #fff; }
+html[data-theme="light"] .hdr-cta:hover { background: #2a2b32; }
+body.menu-open .hdr-cta { opacity: 0; pointer-events: none; }
+@media (max-width: 680px) { .hdr-cta { display: none; } }
+.mnav .mtools { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.mnav .theme-btn { width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 10px; color: var(--text); background: rgba(255,255,255,.03); }
+.mnav .theme-btn svg { width: 20px; height: 20px; grid-area: 1/1; }
+.mnav .mlang { display: flex; gap: 6px; }
+.mnav .mlang button { padding: 0 14px; height: 52px; border: 1px solid var(--line2); border-radius: 10px; color: var(--muted); font-size: 15px; background: rgba(255,255,255,.03); transition: color .3s, border-color .3s; }
+.mnav .mlang button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+.mnav .mlang button:hover { color: var(--text); }
+html[data-theme] .hdr .hdr-cta { color: #0b0b10; background: #fff; }
+html[data-theme] .hdr .hdr-cta:hover { background: #ece6ff; color: #0b0b10; }
+html[data-theme="light"] .hdr .hdr-cta { color: #fff; background: #17181c; }
+html[data-theme="light"] .hdr .hdr-cta:hover { background: #2a2b32; color: #fff; }
