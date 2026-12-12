@@ -40,7 +40,7 @@
     var hdr = document.getElementById("site-header");
     if (hdr) {
       var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-      var mnavItems = NAV.filter(function (n) { return n[0] !== "contacts"; }).concat([["quiz", "/quiz", t("Обсудить проект")]]);
+      var mnavItems = NAV.filter(function (n) { return n[0] !== "contacts"; });
       var items = mnavItems;
       var subs = "";
       var mlinks = mnavItems.map(function (n, i) {
