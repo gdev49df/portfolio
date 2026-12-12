@@ -1260,8 +1260,8 @@ html[data-theme] body .intro { border-radius: 0; }
 }
 
 /* hero: белая кнопка, фиолетовый текст */
-html[data-theme] .btn.light.hero-view { background: #fff; color: var(--accent); border: 1px solid #fff; }
-html[data-theme] .btn.light.hero-view:hover { background: #f1ecff; color: var(--accent2); border-color: #f1ecff; }
+html[data-theme] .btn.light.hero-view { background: #fff; color: #0b0b10; border: 1px solid #fff; }
+html[data-theme] .btn.light.hero-view:hover { background: #f1ecff; color: #0b0b10; border-color: #f1ecff; }
 
 /* подпись над заголовком первого экрана */
 .hero-tag { margin: 0 0 20px; text-align: center; font-size: 13px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: #8d8ba8; }
