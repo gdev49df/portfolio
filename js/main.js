@@ -67,6 +67,7 @@
           var on = n[3].some(function (x) { return x[0] === page; });
           return '<div class="drop"><button type="button" class="drop-btn' + (on ? " on" : "") + '" aria-expanded="false">' + n[2] + '</button><div class="drop-list">' + n[3].map(a).join("") + "</div></div>";
         }).join("") + "</nav>" +
+        '<span class="hdr-time" aria-label="' + t("Время в Астане") + '"><span>' + t("Астана") + '</span> <b></b></span>' +
         '<a class="hdr-cta" href="/quiz">' + t("Обсудить проект") + "</a>" +
         '<button class="menu-btn" type="button" aria-label="' + t("Открыть меню") + '" aria-expanded="false"><span class="lbl">' + t("Меню") + '</span><span class="lines"><i></i><i></i></span></button>' +
         "</header>" +
@@ -805,5 +806,19 @@
       paint();
     });
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+/* время в Астане в шапке */
+(function () {
+  function tick() {
+    var el = document.querySelector(".hdr-time b");
+    if (!el) return;
+    var s;
+    try { s = new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Almaty", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()); }
+    catch (e) { var d = new Date(Date.now() + new Date().getTimezoneOffset() * 60000 + 5 * 3600000); s = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+    el.textContent = s;
+  }
+  function init() { tick(); setInterval(tick, 15000); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

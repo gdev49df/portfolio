@@ -1649,3 +1649,12 @@ html[data-theme="light"] .rev { background: rgba(23,24,28,.02); }
 body[data-page="reviews"] .page-hero h1 .w.acc { color: #8b5cf6; }
 body[data-page="reviews"] [data-bg]::before { content: attr(data-bg); }
 body[data-page="reviews"] [data-bg]::before { font-weight: 800; font-size: clamp(80px, 16vw, 240px); transform: translate(-50%, -24%); }
+
+/* шапка: меньше промежуток между кнопками, время в Астане слева */
+.hdr-cta { margin-right: 12px; }
+.hdr-time { display: inline-flex; align-items: baseline; gap: 8px; margin-right: 24px; font: 400 13px/1 var(--mono); letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.hdr-time span { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.hdr-time b { font-weight: 400; color: var(--text); font-variant-numeric: tabular-nums; }
+body.menu-open .hdr-time { opacity: 0; }
+@media (max-width: 900px) { .hdr-time { display: none; } }
+.hdr .menu-btn { padding-left: 0; } .hdr .menu-btn .lbl { min-width: 0; }
