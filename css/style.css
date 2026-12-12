@@ -1585,3 +1585,7 @@ html[data-theme] body .intro { border-radius: 0; }
   .chat { height: calc(100vh - 210px); height: calc(100dvh - 210px); }
   html.has-promo .chat { height: calc(100vh - 254px); height: calc(100dvh - 254px); }
 }
+
+/* стрелка вправо после текста ссылки */
+.link-arrow::after { content: "→"; display: inline-block; margin-left: 8px; transition: transform .3s var(--ease); }
+.link-arrow:hover::after { transform: translateX(4px); }

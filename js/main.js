@@ -25,6 +25,7 @@
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   var LOGO = 'g<i>Dev</i>';
 
+  function lbl(p) { return (p.kind ? t(p.kind) + " • " : "") + t(p.type); }
   var NAV = [
     ["home", "/", t("Главная")],
     ["services", "/services", t("Услуги")],
@@ -315,7 +316,7 @@
       c.addEventListener("pointermove", function (e) {
         if (e.pointerType !== "mouse") return;
         var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        c.style.transform = "perspective(900px) rotateX(" + (-py * 5).toFixed(2) + "deg) rotateY(" + (px * 6).toFixed(2) + "deg)";
+        c.style.transform = "perspective(900px) rotateX(" + (-py * 5).toFixed(2) + "deg) rotateY(" + (px * 6).toFixed(2) + "deg) scale(1.02)";
       });
       c.addEventListener("pointerleave", function () { c.style.transform = ""; });
     });
@@ -338,11 +339,11 @@
     function draw() {
       var p = all.filter(function (x) { return x.id === cur; })[0];
       main.innerHTML = '<a class="sc-pic" href="/work/' + p.id + '" aria-label="' + t(p.title) + '">' + cv(p) + "</a>" +
-        '<div class="sc-info"><p class="sc-type">' + t(p.type) + "</p><h3>" + t(p.title) + "</h3><p class=\"sc-text\">" + t(p.short) + '</p><a class="btn" href="/work/' + p.id + '">' + t("Открыть проект") + " " + ARROW + "</a>" + "</div>";
+        '<div class="sc-info"><p class="sc-type">' + lbl(p) + "</p><h3>" + t(p.title) + "</h3><p class=\"sc-text\">" + t(p.short) + '</p><a class="btn" href="/work/' + p.id + '">' + t("Открыть проект") + " " + ARROW + "</a>" + "</div>";
       var rest = all.filter(function (x) { return x.id !== cur; });
       grid.style.setProperty("--cols", Math.min(rest.length, 4));
       grid.innerHTML = rest.map(function (x) {
-        var card = '<button type="button" class="sc-card" data-id="' + x.id + '">' + cv(x) + '<span class="sc-name">' + t(x.title) + '</span><span class="sc-sub">' + t(x.type) + "</span></button>";
+        var card = '<button type="button" class="sc-card" data-id="' + x.id + '">' + cv(x) + '<span class="sc-name">' + t(x.title) + '</span><span class="sc-sub">' + lbl(x) + "</span></button>";
         return card;
       }).join("");
     }
@@ -372,7 +373,7 @@
     host.innerHTML = list.map(function (p, i) {
       return '<a class="work" href="/work/' + p.id + '" data-cat="' + p.cat + '" data-real="' + (p.real ? 1 : 0) + '" data-reveal style="--d:' + ((i % 2) * 0.12) + 's">' +
         coverHTML(p) +
-        '<div class="work-info"><div class="t">' + t(p.type) + "</div><h3>" + t(p.title) + ARROW + "</h3><p>" + t(p.short) + "</p></div></a>";
+        '<div class="work-info"><div class="t">' + lbl(p) + "</div><h3>" + t(p.title) + ARROW + "</h3><p>" + t(p.short) + "</p></div></a>";
     }).join("");
 
     var f = document.getElementById("filters");
