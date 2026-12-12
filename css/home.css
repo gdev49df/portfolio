@@ -1279,3 +1279,6 @@ html[data-theme="light"] .sec-tag { color: #6b6a85; }
 /* стрелка вправо после текста ссылки */
 .link-arrow::after { content: "→"; display: inline-block; margin-left: 8px; transition: transform .3s var(--ease); }
 .link-arrow:hover::after { transform: translateX(4px); }
+
+/* логотип в подвале: тот же шрифт, что в шапке */
+html[data-theme] .ftr-mark { font-family: "Unbounded", "Onest", system-ui, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -.03em; }
