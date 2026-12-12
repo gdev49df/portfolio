@@ -31,7 +31,6 @@
     ["services", "/services", t("Услуги")],
     ["portfolio", "/portfolio", t("Портфолио")],
     ["reviews", "/reviews", t("Отзывы")],
-    ["courses", "/courses", t("Курсы")],
     ["about", "/about", t("Обо мне")],
     ["contacts", "/contacts", t("Контакты")]
   ];
