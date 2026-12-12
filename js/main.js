@@ -269,11 +269,12 @@
       var to = from > -1 ? from + acc.length : -1;
       var pos = 0;
       el.setAttribute("aria-label", text);
+      var lines = el.hasAttribute("data-lines");
       el.innerHTML = words.map(function (w, i) {
         var start = text.indexOf(w, pos);
         pos = start + w.length;
         var on = from > -1 && start >= from && start < to;
-        return '<span class="w' + (on ? " acc" : "") + '" aria-hidden="true" style="--i:' + i + '">' + w + "</span>";
+        return '<span class="w' + (on ? " acc" : "") + '" aria-hidden="true" style="--i:' + i + '">' + w + "</span>" + (lines && /[.!?]$/.test(w) && i < words.length - 1 ? "<br>" : "");
       }).join(" ");
       el.classList.add("split");
     });
@@ -769,6 +770,38 @@
     bar.querySelector(".promo-x").addEventListener("click", function () {
       try { sessionStorage.setItem("gdev-promo-x", "1"); } catch (e) {}
       document.documentElement.classList.remove("has-promo"); bar.remove();
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+/* крупный текст: слова загораются по мере прокрутки */
+(function () {
+  function init() {
+    var els = document.querySelectorAll("[data-stmt]");
+    if (!els.length) return;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    els.forEach(function (el) {
+      var text = el.textContent.trim(), accents = (el.getAttribute("data-accent") || "").toLowerCase().split("|").filter(Boolean), low = text.toLowerCase();
+      var ranges = accents.map(function (a) { var s = low.indexOf(a); return s < 0 ? null : [s, s + a.length]; }).filter(Boolean);
+      var pos = 0;
+      el.setAttribute("aria-label", text);
+      el.innerHTML = text.split(/\s+/).map(function (w) {
+        var s = text.indexOf(w, pos); pos = s + w.length;
+        var acc = ranges.some(function (r) { return s >= r[0] && s < r[1]; });
+        return '<span class="stw' + (acc ? " acc" : "") + '" aria-hidden="true">' + w + "</span>";
+      }).join(" ");
+      var words = el.querySelectorAll(".stw");
+      function paint() {
+        var r = el.getBoundingClientRect(), vh = window.innerHeight;
+        var p = calm ? 1 : (vh * 0.85 - r.top) / (r.height + vh * 0.35);
+        p = Math.max(0, Math.min(1, p));
+        var n = Math.round(p * words.length);
+        words.forEach(function (w, i) { w.classList.toggle("on", i < n); });
+      }
+      window.addEventListener("scroll", paint, { passive: true });
+      window.addEventListener("resize", paint);
+      paint();
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

@@ -1592,3 +1592,20 @@ html[data-theme] body .intro { border-radius: 0; }
 
 /* логотип в подвале: тот же шрифт, что в шапке */
 html[data-theme] .ftr-mark { font-family: "Unbounded", "Onest", system-ui, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -.03em; }
+
+/* технологии под текстом «Обо мне» */
+.chips { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.02); }
+.chips li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.chips b { font-weight: 500; font-size: 16px; color: var(--text); }
+.chips em { font: 400 11px/1 var(--mono); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+html[data-theme="light"] .chips li { background: rgba(23,24,28,.02); }
+
+/* крупный текст: слова загораются при прокрутке */
+.stmt-sec { padding: clamp(48px, 8vw, 120px) 0; }
+.stmt { font: 400 clamp(28px, 4.6vw, 64px)/1.14 var(--body); letter-spacing: -.03em; max-width: 22ch; max-width: 24em; margin: 0; }
+.stmt .stw { color: rgba(255,255,255,.2); transition: color .35s ease; }
+.stmt .stw.on { color: var(--text); }
+.stmt .stw.on.acc { color: #a78bfa; }
+html[data-theme="light"] .stmt .stw { color: rgba(23,24,28,.2); }
+html[data-theme="light"] .stmt .stw.on.acc { color: #6d3fe0; }
