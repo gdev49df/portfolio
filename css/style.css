@@ -1631,3 +1631,21 @@ html[data-theme] .hdr .hdr-cta { color: #0b0b10; background: #fff; }
 html[data-theme] .hdr .hdr-cta:hover { background: #ece6ff; color: #0b0b10; }
 html[data-theme="light"] .hdr .hdr-cta { color: #fff; background: #17181c; }
 html[data-theme="light"] .hdr .hdr-cta:hover { background: #2a2b32; color: #fff; }
+
+/* страница отзывов: крупные карточки в две колонки */
+.rev-grid { display: block; column-count: 2; column-gap: 20px; }
+.rev { break-inside: avoid; margin: 0 0 20px; padding: clamp(28px, 3.4vw, 44px); border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.02); }
+.rev .rev-q { color: #8b5cf6; display: block; margin-bottom: 28px; }
+.rev blockquote { margin: 0; font: 400 clamp(18px, 1.7vw, 24px)/1.5 var(--body); letter-spacing: -.015em; }
+.rev figcaption { display: flex; align-items: center; gap: 14px; margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); }
+.rev .rev-ava { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 8px; font: 400 12px/1 var(--mono); letter-spacing: .08em; color: #8b5cf6; }
+.rev figcaption div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rev figcaption b { font-weight: 500; font-size: 15px; }
+.rev figcaption div span { font-size: 13px; color: var(--muted); }
+.rev .rev-src { margin-left: auto; flex: none; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line2); padding-bottom: 2px; }
+.rev .rev-src:hover { color: var(--text); }
+html[data-theme="light"] .rev { background: rgba(23,24,28,.02); }
+@media (max-width: 800px) { .rev-grid { column-count: 1; } }
+body[data-page="reviews"] .page-hero h1 .w.acc { color: #8b5cf6; }
+body[data-page="reviews"] [data-bg]::before { content: attr(data-bg); }
+body[data-page="reviews"] [data-bg]::before { font-weight: 800; font-size: clamp(80px, 16vw, 240px); transform: translate(-50%, -24%); }

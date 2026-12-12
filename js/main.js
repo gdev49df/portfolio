@@ -449,13 +449,14 @@
       host.innerHTML = '<div class="rev-empty" data-reveal><h3>' + t("Отзывы скоро появятся") + "</h3><p>" + t("Мы собираем отзывы клиентов о моих работах. Загляните сюда позже.") + '</p><a class="btn ghost" href="/portfolio">' + t("Все работы") + "</a></div>";
       return;
     }
+    var Q = '<svg class="rev-q" viewBox="0 0 48 40" width="40" height="34" fill="currentColor" aria-hidden="true"><path d="M0 24C0 10 8 2 20 0v7c-6 2-9 6-9 11h9v22H0V24Zm28 0C28 10 36 2 48 0v7c-6 2-9 6-9 11h9v22H28V24Z"/></svg>';
     host.innerHTML = R.items.map(function (r, i) {
-      var n = Math.max(0, Math.min(5, r.rating || 0)), st = "";
-      for (var k = 0; k < n; k++) st += star;
-      return '<figure class="rev" data-reveal style="--d:' + ((i % 3) * 0.08) + 's">' +
-        (n ? '<div class="rev-stars" aria-label="' + n + ' / 5">' + st + "</div>" : "") +
+      var nm = t(r.name), ini = esc2(String(nm).replace(/[^A-Za-zА-Яа-яЁёҒғ]/g, "").slice(0, 2).toUpperCase());
+      var meta = [t(r.project), r.date, r.source].filter(Boolean).join(" · ");
+      return '<figure class="rev" data-reveal style="--d:' + ((i % 3) * 0.08) + 's">' + Q +
         "<blockquote>" + esc2(r.text) + "</blockquote>" +
-        "<figcaption><b>" + esc2(t(r.name)) + "</b>" + (r.project || r.date || r.source ? "<span>" + esc2([t(r.project), r.date, r.source].filter(Boolean).join(", ")) + "</span>" : "") + "</figcaption></figure>";
+        '<figcaption><span class="rev-ava" aria-hidden="true">' + ini + '</span><div><b>' + esc2(nm) + "</b>" + (meta ? "<span>" + esc2(meta) + "</span>" : "") + "</div>" +
+        (r.url ? '<a class="rev-src" href="' + esc2(r.url) + '" target="_blank" rel="noopener">' + t("Оригинал отзыва") + " ↗</a>" : "") + "</figcaption></figure>";
     }).join("");
   }
   function esc2(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
